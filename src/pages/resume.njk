@@ -1,0 +1,72 @@
+---
+title: Resume
+description: Resume of Adrian Padilla Vega — experience, education, licenses and certifications.
+permalink: /resume/
+---
+
+{# Content lives in src/_data/resume.json, copied from LinkedIn. Logos sit
+   next to the organization's name, so they are decorative (alt="") and a
+   screen reader does not hear every name twice. #}
+<h1>Resume</h1>
+
+<section>
+  <h2>Experience</h2>
+  <ul class="resume-list">
+    {% for job in resume.experience %}
+      <li class="resume-entry">
+        {% if job.logo %}
+          <img class="resume-logo" src="{{ job.logo | asset }}" alt="" width="48" height="48" loading="lazy">
+        {% endif %}
+        <div class="resume-body">
+          <h3>{{ job.org }}</h3>
+          <p class="resume-meta">{{ job.meta }}</p>
+          {% for role in job.roles %}
+            <h4>{{ role.title }}</h4>
+            <p class="resume-meta">{{ role.meta }}</p>
+            {% if role.highlights %}
+              <ul>
+                {% for item in role.highlights %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <ul class="resume-list">
+    {% for school in resume.education %}
+      <li class="resume-entry">
+        {% if school.logo %}
+          <img class="resume-logo" src="{{ school.logo | asset }}" alt="" width="48" height="48" loading="lazy">
+        {% endif %}
+        <div class="resume-body">
+          <h3>{{ school.org }}</h3>
+          <p class="resume-meta">{{ school.meta }}</p>
+          {% if school.dates %}<p class="resume-meta">{{ school.dates }}</p>{% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section>
+  <h2>Licenses &amp; certifications</h2>
+  <ul class="resume-list">
+    {% for cert in resume.certifications %}
+      <li class="resume-entry">
+        <img class="resume-logo" src="{{ cert.logo | asset }}" alt="" width="48" height="48" loading="lazy">
+        <div class="resume-body">
+          <h3>{{ cert.name }}</h3>
+          <p class="resume-meta">{{ cert.org }}</p>
+          <p class="resume-meta">Issued {{ cert.issued }} · Credential ID {{ cert.credentialId }}</p>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

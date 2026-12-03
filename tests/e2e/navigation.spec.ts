@@ -32,6 +32,39 @@ test.describe("Navigation", () => {
     }
   });
 
+  test("resume link opens the resume with its logos", async ({ page }) => {
+    await page.goto("/");
+    await page.locator('nav a[href="/resume/"]').click();
+    await expect(page).toHaveURL(/\/resume\/$/);
+    await expect(page.locator("h1")).toHaveText("Resume");
+
+    // A fingerprinted path that failed to resolve would leave a broken image.
+    const logos = page.locator("img.resume-logo");
+    expect(await logos.count()).toBeGreaterThan(0);
+    for (const logo of await logos.all()) {
+      await logo.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0);
+    }
+  });
+
+  test("links page lists every destination", async ({ page }) => {
+    await page.goto("/");
+    await page.locator('nav a[href="/links/"]').click();
+    await expect(page).toHaveURL(/\/links\/$/);
+
+    const hrefs = await page
+      .locator(".link-list a")
+      .evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    expect(hrefs).toEqual([
+      "https://www.linkedin.com/in/adrianpadillavega/",
+      "https://github.com/mxwlf/",
+      "https://www.instagram.com/_mxwolf_/",
+      "https://cal.com/adrian/",
+    ]);
+  });
+
   test("404 page works", async ({ page }) => {
     const response = await page.goto("/this-page-does-not-exist/");
     // Static servers may return 200 with 404 content or actual 404

@@ -5,7 +5,15 @@ import { test, expect } from "@playwright/test";
 // endpoint answers is not something a build gate should depend on.
 const MEASUREMENT_ID = "G-G7LFSQ4ZLB";
 const SITE_URL = "https://adrianpadilla.net";
-const PAGES = ["/", "/about/", "/about/me/", "/about/this-page/", "/404.html"];
+const PAGES = [
+  "/",
+  "/about/",
+  "/about/me/",
+  "/about/this-page/",
+  "/resume/",
+  "/links/",
+  "/404.html",
+];
 
 test.describe("Analytics", () => {
   for (const path of PAGES) {

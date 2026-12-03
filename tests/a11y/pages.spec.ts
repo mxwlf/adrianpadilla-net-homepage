@@ -10,7 +10,7 @@ test.describe("Accessibility", () => {
     expect(results.violations).toEqual([]);
   });
 
-  for (const path of ["/about/", "/about/me/", "/about/this-page/"]) {
+  for (const path of ["/about/", "/about/me/", "/about/this-page/", "/resume/", "/links/"]) {
     test(`${path} has no a11y violations`, async ({ page }) => {
       const response = await page.goto(path);
       // Only run a11y check if the page exists
