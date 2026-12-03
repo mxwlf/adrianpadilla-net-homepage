@@ -4,6 +4,14 @@ Maintained by [release-please](https://github.com/googleapis/release-please) fro
 [Conventional Commits](https://www.conventionalcommits.org/). Do not edit by hand —
 a release pull request rewrites the sections below it.
 
+## [1.7.0](https://github.com/mxwlf/adrianpadilla-net-homepage/compare/v1.6.0...v1.7.0) (2026-12-03)
+
+
+### Features
+
+* embed the Linux terminal on the homepage ([8a6d89c](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/8a6d89c4b44c84f9a299a3e289f47f48b59d1171))
+* embed the Linux terminal on the homepage ([3ebfd8d](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/3ebfd8d639651389e70fcd1ea18acc046c002373))
+
 ## [1.6.0](https://github.com/mxwlf/adrianpadilla-net-homepage/compare/v1.5.1...v1.6.0) (2026-12-03)
 
 
