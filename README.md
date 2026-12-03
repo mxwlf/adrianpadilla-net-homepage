@@ -67,8 +67,9 @@ is missing and how to get it.
 
 Add a home-relative path such as `/about/me.md` as `terminalPath` in a public
 page’s front matter to publish it to the browser terminal. Use lowercase
-letters, digits, and hyphens for directory and file names. A section’s
-README.md points to its landing page. The build exports readable text from
+letters, digits, and hyphens for directory and file names. The guest shows
+this example as `/about/me` and displays each section’s landing page as
+`README`. The build exports readable text from
 each page’s main content and writes the terminal index to
 dist/terminal-content/index.json. The browser terminal reads this index from
 the same origin. Site updates flow through the normal homepage build.

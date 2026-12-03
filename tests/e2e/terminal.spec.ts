@@ -58,11 +58,17 @@ test("the homepage boots the terminal under its Azure browser policies", async (
     page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Home" })
   ).toBeFocused();
   await input.focus();
-  await page.keyboard.type("cat about/me.md | grep 'I am'");
+  await page.keyboard.type("ls -1");
+  await page.keyboard.press("Enter");
+  for (const name of ["README", "about", "links", "resume"]) {
+    await expect(screen.getByText(name, { exact: true })).toBeVisible();
+  }
+  await expect(screen).not.toContainText(".md");
+  await page.keyboard.type("cat about/me | grep 'I am'");
   await page.keyboard.press("Enter");
   await expect(screen).toContainText("I am Adrian Padilla Vega.");
   const newTab = page.context().waitForEvent("page");
-  await page.keyboard.type("cd about; open me.md");
+  await page.keyboard.type("cd about; open me");
   await page.keyboard.press("Enter");
   const opened = await newTab;
   await expect(opened).toHaveURL("/about/me/");
@@ -73,6 +79,17 @@ test("the homepage boots the terminal under its Azure browser policies", async (
   await page.keyboard.type("pwd");
   await page.keyboard.press("Enter");
   await expect(screen).toContainText("/home/visitor/about");
+
+  await page.keyboard.type("print -l row-{1..100}");
+  await page.keyboard.press("Enter");
+  await expect(screen.getByText("row-100", { exact: true })).toBeVisible();
+  await terminal.locator(".xterm-screen").hover();
+  await page.mouse.wheel(0, -1000);
+  await expect(screen.getByText("row-100", { exact: true })).toHaveCount(0);
+  await expect(terminal.locator(".xterm-scrollable-element > .scrollbar.vertical")).toHaveCSS(
+    "display",
+    "none"
+  );
 });
 
 test("the mobile homepage starts automatically and reloads to a fresh prompt", async ({ page }) => {
