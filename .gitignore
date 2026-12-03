@@ -464,6 +464,7 @@ logs/
 *.rar
 *.tar
 *.zip
+!/terminal-runtime/adrianpadilla-net-distro-web.tar.gz
 
 # Compiled binary files
 *.com

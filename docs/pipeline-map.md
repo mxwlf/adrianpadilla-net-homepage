@@ -102,7 +102,7 @@ both rulesets followed by `make rulesets-apply`.
 ### `ci` — ci.yml, the gate
 
 checkout · setup-node (npm cache) · setup-python 3.14 · setup-opentofu 1.13.8 ·
-cache `~/.cache/pre-commit` · `make restore` · `playwright install --with-deps chromium`
+cache `~/.cache/pre-commit` · `make restore` · `playwright install --with-deps chromium webkit`
 · **`make ci`** · upload `dist` artifact
 
 `make ci` runs `hooks`, then `sbom` and `check`. The latter runs the lint, format, HTML, unit, browser and accessibility checks:
@@ -152,7 +152,7 @@ manifest, creates the tag and **publishes the Release** — which is what starts
 
 ### `package` — release.yml, the only place an artifact is built
 
-checkout **the tag** · setup-node · `make restore` · `playwright install chromium` ·
+checkout **the tag** · setup-node · `make restore` · `playwright install chromium webkit` ·
 strip the leading `v` from the tag · **`make package`** · `tar -czf` ·
 **attest-build-provenance** · `gh release upload` (archive, `SHA256SUMS`,
 `manifest.json`)

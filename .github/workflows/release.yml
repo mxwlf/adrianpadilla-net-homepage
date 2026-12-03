@@ -45,7 +45,7 @@ jobs:
 
       - run: make restore
 
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
 
       # Via env rather than inline interpolation: a tag name is attacker-
       # controlled in the general case, and must not be pasted into a shell.
@@ -371,6 +371,15 @@ jobs:
           # value it overrides, shows up here first. Safe to run only now: the
           # poll above has proved this environment's host config is live.
           make check-headers URL="$url"
+
+          frame=$(curl -fsS "$url" | sed -nE 's|.*src="(/terminal/[0-9a-f]{16}/frame\.html)".*|\1|p')
+          test -n "$frame"
+          origin="https://$HOSTNAME_UNDER_TEST"
+          curl -fsS -D - -o /dev/null "$origin$frame" | grep -qi '^x-frame-options:[[:space:]]*SAMEORIGIN'
+          curl -fsS -D - -o /dev/null "$origin$(dirname "$frame")/assets/v86.wasm" \
+            | grep -qi '^content-type:[[:space:]]*application/wasm'
+          curl -fsS "$origin/terminal-content/index.json" \
+            | jq -e '.version == 1 and any(.entries[]; .kind == "file")' >/dev/null
 
       # Asserts the leak described at the top of this file has not returned.
       - name: Assert no staging environments were created

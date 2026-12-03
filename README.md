@@ -63,6 +63,30 @@ Three toolchains in total, then: Node for the site, Python (via `.venv`) for the
 commit hooks, and OpenTofu for the infrastructure. `make ci` names whichever one
 is missing and how to get it.
 
+## Terminal content
+
+Add a home-relative path such as `/about/me.md` as `terminalPath` in a public
+page’s front matter to publish it to the browser terminal. Use lowercase
+letters, digits, and hyphens for directory and file names. A section’s
+README.md points to its landing page. The build exports readable text from
+each page’s main content and writes the terminal index to
+dist/terminal-content/index.json. The browser terminal reads this index from
+the same origin. Site updates flow through the normal homepage build.
+
+The homepage hero stays visible until the guest is ready. The build checks
+the pinned browser archive in `terminal-runtime/` and serves it from a
+versioned `/terminal/` path. The release pipeline packages the assets and
+applies the frame's Azure configuration in both environments.
+
+Lighthouse caps the homepage’s total transfer at 5.8 MB and allows one
+additional xterm CSS and JavaScript finding. The performance score and the
+budgets for the other pages use the existing thresholds.
+
+To refresh the runtime, build the guest in the emulator repository, run
+`make terminal-web`, and update the browser archive and `sha256.txt` together.
+Run `npx playwright install chromium webkit` once, then `make test` to
+check the homepage after an update.
+
 ## Documentation
 
 | Document                                                               | Covers                                                                                  |
