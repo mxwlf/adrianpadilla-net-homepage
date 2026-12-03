@@ -450,6 +450,93 @@ main {
   text-decoration: underline;
 }
 
+.page h2 {
+  max-width: var(--measure);
+  margin-block: 2.5rem 0.5rem;
+  font-size: 24px;
+}
+
+/* === Resume ===
+   Logo in a fixed column, text beside it. The text is pinned to column 2 so an
+   entry without a logo still lines up with the ones that have one. */
+.page .resume-list,
+.page .link-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.resume-entry {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  column-gap: 1rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--color-rule);
+}
+
+.resume-body {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.resume-logo {
+  border-radius: 4px;
+}
+
+.resume-entry h3 {
+  font-size: 18px;
+}
+
+.resume-entry h4 {
+  margin-top: 1rem;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Muted tokens are measured for contrast in both themes; see .footer-version. */
+.page .resume-meta {
+  margin-bottom: 0.25rem;
+  color: var(--color-text-muted);
+}
+
+.resume-body li + li {
+  margin-top: 0.5rem;
+}
+
+/* === Links ===
+   The whole row is the link. Icon in a fixed column, name above handle. */
+.page .link-list a {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  column-gap: 1rem;
+  align-items: center;
+  padding-block: 1rem;
+  text-decoration: none;
+  border-top: 1px solid var(--color-rule);
+}
+
+.link-list svg {
+  grid-row: span 2;
+  width: 20px;
+  height: 20px;
+  fill: currentcolor;
+}
+
+.link-name {
+  font-size: 16px;
+  color: var(--color-heading);
+}
+
+.page .link-list a:hover .link-name,
+.page .link-list a:focus-visible .link-name {
+  text-decoration: underline;
+}
+
+/* Muted tokens are measured for contrast in both themes; see .footer-version. */
+.link-handle {
+  overflow-wrap: anywhere;
+  color: var(--color-text-muted);
+}
+
 /* === Footer === */
 .site-footer {
   padding-block: 30px;
@@ -528,7 +615,7 @@ main {
 }
 
 @media (width <= 767px) {
-  /* Two top-level links fit a phone without a drawer, so the header just
+  /* Four short top-level links fit a phone without a drawer, so the header just
      stacks: logo and actions on one row, nav beneath. */
   .header-inner {
     flex-wrap: wrap;
@@ -555,8 +642,11 @@ main {
     margin-top: 0;
   }
 
+  /* Five 24px buttons share the logo's row; at the desktop gap they would push
+     onto a row of their own. */
   .header-actions {
     flex: 1 1 auto;
+    column-gap: 12px;
   }
 
   .hero {
@@ -589,6 +679,29 @@ main {
 }
 
 @media (width <= 479px) {
+  /* Four links fit one row on a 320px phone. Narrower than that, or beside a
+     classic scrollbar, they wrap rather than force a horizontal scroll. */
+  .nav-list {
+    flex-wrap: wrap;
+    column-gap: 16px;
+  }
+
+  /* The fixed 250px panel ran past the right edge of a 320px screen even while
+     hidden, which made the whole page scroll sideways. */
+  .submenu {
+    width: max-content;
+  }
+
+  /* Logo plus five header buttons fit a 320px phone only with these gaps.
+     The buttons stay 24px, the WCAG 2.2 minimum target size. */
+  .header-inner {
+    column-gap: 16px;
+  }
+
+  .header-actions {
+    column-gap: 8px;
+  }
+
   .hero-greeting,
   .hero-alias {
     font-size: 24px;

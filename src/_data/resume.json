@@ -1,0 +1,124 @@
+{
+  "experience": [
+    {
+      "org": "MCG Health",
+      "logo": "/assets/img/resume/mcg-health.jpg",
+      "meta": "Full-time · Greater Seattle Area · Hybrid",
+      "roles": [
+        {
+          "title": "Staff Software Engineer – Edge Team - Edge Federation Gateway project",
+          "meta": "Jun 2024 – Present",
+          "highlights": [
+            "Significantly increased the security posture of the company by unifying the identity strategy for all company products, by designing and implementing a centralized federation gateway to implement Single-Sign-On for external OpenID Connect and SAML2 sources, while performing token exchange into internal Enterprise OAuth 2.1 tenant applications, whereas the norm was app-mastered basic authentication, or ad hoc federations.",
+            "Protected millions of dollars in liability, reputation damage, customer and revenue loss specifically for New York State health entities licensed under Article 28 of the Public Health Law, which requires, among other things, to enable multifactor authentication (MFA) by October 2025 (10 NYCRR 405.46). Including at least $5M of annual contract value for one major hospital network in NY.",
+            "Saved the company at least $68K a year initially projected for licensing with Okta+Auth0 for identity provider (IDP) federation services, by designing the gateway as an identity broker (using YARP) and using Microsoft Entra External ID as IDP for external customers, at zero additional licensing cost.",
+            "Streamlined the developer experience during adoption by building a management plane where teams only have to define their integrating partners’ IDP discovery documents, private endpoints, certificates, etc in a declarative way, and the tenant vending process performs the required provisioning for the integration. As part of an internal AI hackathon, a chat-based agent was built to guide tenants on their provisioning declaration process. Using Microsoft.Extensions.AI backed with our OpenAI tenant (gpt-4o)."
+          ]
+        },
+        {
+          "title": "Staff Software Engineer – Edge Team - Re-architecture of the Edge FHIR platform using agentic AI",
+          "meta": "Jun 2024 – Present",
+          "highlights": [
+            "Converted the Edge layer service (A service that acts as an interface between internal systems and external FHIR services and EHRs, so internal systems never have to worry about integration and conversion between different HL7 versions and implementations) into a true platform with extensibility, scalability, control and compliance in mind.",
+            "The final product’s quality is represented by a near 100% code coverage in unit tests only (excluding integration and E2E tests), and zero warnings even with the most strict level of Roslyn analyzers and SonarQube static analysis.",
+            "Additional improvements in testability including full local integration testing using .Net Aspire integrations for emulating Redis, CosmosDB and a real local FHIR server (HAPI) for full fidelity integration testing with the FHIR protocol.",
+            "Enhancements in performance, observability, auditability, security and tenant isolation safety.",
+            "The strategic value added includes, among others, the agility to onboard tenants by building extensions to the platform instead of monolithically hosting and orchestrating them; Improvements on auditability by keeping a immutable commit log with cryptographic hashing for inputs and outputs, initiated from a FHIR resource receipt ticket that points to a stable resource identifier and version, and appends logs of versioned transformations, enabling full reproducibility without the need of keeping PHI (personal health information) records. Safer tenant isolation by using a cryptographic claim checks that grants access to target servers, per-tenant encrypted configurations, and per-patient encrypted caches, and results. Improved reliability by managed reliability pipelines implementing retry, backoffs and circuit breaking policies.",
+            "As residual value, it provided learnings and refinement of a process for a more predictable agentic development process using Claude Code, sub-agents, skills, MCPs, etc."
+          ]
+        },
+        {
+          "title": "Senior Software Engineer - DaVinci Team - DTR & CRD project",
+          "meta": "Jun 2023 – Jun 2024",
+          "highlights": [
+            "Worked in the team that achieved the nation’s first successful, real-world implementation of FHIR-based prior-authorization automation, delivered jointly with Regence BlueCross BlueShield (payer) and MultiCare Health System (provider). This project operationalized the HL7 Da Vinci Prior Authorization Support (PAS) and Documentation Templates & Rules (DTR) standards at production scale—reducing manual review cycles, accelerating clinical decision turnaround, and demonstrating how payer–provider interoperability can eliminate administrative burden.",
+            "Created an Enterprise-wide Observability platform implementing OpenTelemetry (OTEL), which is now the observability standard in the company, as well as the industry. Built an OTEL collector hosted in Azure Kubernetes Service (AKS) and a .NET OTEL distribution, so teams can focus only on feature delivery. This enabled distributed tracing, presenting a cohesive story about single transactions being processed by the different internal systems. More recently, with a push to reduce the cost of our observability sink (Datadog), improved the OTEL distro with tail-sampling, enabling teams to only produce a small percentage of their signals, while keeping all traces and logs from failed or atypically performant transactions, as well as all their metrics."
+          ]
+        }
+      ]
+    },
+    {
+      "org": "Freelance",
+      "meta": "Freelance · Greater Seattle Area · Remote",
+      "roles": [
+        {
+          "title": "Freelance Software Engineer and Architect consultant",
+          "meta": "Feb 2022 – Jun 2022",
+          "highlights": [
+            "Helping companies that are in earlier stages of engineering maturity, to embrace the practices, toolchains, socio-technical processes and knowledge from big tech companies, so they can maximize their value by making their engineering more efficient."
+          ]
+        }
+      ]
+    },
+    {
+      "org": "Career break",
+      "meta": "Redmond, WA",
+      "roles": [{ "title": "Bereavement", "meta": "Feb 2022 – Jun 2022" }]
+    },
+    {
+      "org": "Microsoft",
+      "logo": "/assets/img/resume/microsoft.jpg",
+      "meta": "Redmond, Washington, United States",
+      "roles": [
+        {
+          "title": "Content Protection and Data Engineering @ Core Services Engineering Organization",
+          "meta": "Full-time · Nov 2015 – Feb 2022",
+          "highlights": [
+            "Shipped Microsoft's Content Moderation solution into Azure as an Application-as-a-Service solution, from an internal suite of prototypes to a complete production system fulfilling ~ 270K media requests per hour, advancing Microsoft's mission of making the Internet safer.",
+            "Conceptualized and developed the support for video for the Content Moderation platform by extending the usage of PhotoDNA from static imagery into making it viable to scan video content by optimizing it from a function of FPS x Length to a function in the same magnitude class as its compression. This made the content protection strategy of Microsoft cover all types of user-generated media finally.",
+            "Optimized the text service component of the system with the construction of large-scale in-memory persistent suffix trees that could serve massive requests in relative logarithmic time.",
+            "Discovered, analyzed, and remediated critical legal liabilities due to unauthorized software access bits from the Software Download site. To ensure permanent remediation, redesigned the security of one of the services to implement a custom cryptographic proof system to protect software assets that mitigated the illegal downloads from ~90,000 a month to zero. The onboarding of the Office suite to this process has reported savings of ~ 500K USD a year, with the Windows organization being the most important tenant.",
+            "In summary, I executed initiatives that protected Microsoft's revenue, safety, and compliance with its mission and trustworthy computing principles, using Azure Cloud technologies, .Net, and React, while leading a team of four vendors at any given time, which 2 converted to full-time employees."
+          ]
+        },
+        {
+          "title": "Microsoft Office 365 Security @ Office Organization",
+          "meta": "Contract · Jan 2013 – Oct 2015",
+          "highlights": [
+            "Conceptualized and built the system that exposed vulnerabilities and unsafe configuration in the nodes of the server farms that supported Office 365 operations On-Premised, before the massification of management brought by Cloud technologies.",
+            "Delivered a data-centered testing framework, used for testing the new version against the old for correctness, of the team’s most crucial vulnerability discovery process. Found close to 90% of bugs using visual analysis of the data.",
+            "Designed and developed a scanner to access Office 365 server’s Windows Management Administration endpoint to compare configurations against secure baselines to detect drifts in configuration."
+          ]
+        },
+        {
+          "title": "Customer Care Security Tooling @ Xbox Organization",
+          "meta": "Contract · Jun 2011 – Dec 2013",
+          "highlights": [
+            "Protected Microsoft and its customers from fraud and social engineering from malicious actors looking to abuse Microsoft Support to obtain access to Gamertags, live credits, and other types of abuse by building tools to assist the support technicians in identifying potential exploit attempts.",
+            "Shipped a novel system to greatly enhance the experience of our Xbox Live Customers, which integrated queued callbacks to the caller instead of keeping the caller waiting for the next available operator. Additionally, the system would take information, most notably the authentication proof and related information gathered from the Xbox support page, which augmented the experience of the support technician with relevant information for the case, as well as significantly improving the user experience.",
+            "As part of the same system, implemented a parallel channel for chat with a similar experience.",
+            "Built a JavaScript test harness for a rule engine, which maximized the combinatorial coverage to 100% and significantly reduced the release times. This rule engine was the primary troubleshooting tool for any support engineer in Microsoft."
+          ]
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "org": "Rainier Flight Service",
+      "meta": "14 CFR Part 61, Aircraft Pilot (Private)",
+      "dates": "Feb 2022 – Present"
+    },
+    {
+      "org": "IEST Anáhuac",
+      "logo": "/assets/img/resume/iest-anahuac.jpg",
+      "meta": "ISC, Computer Software Engineering"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Commercial Remote Pilot",
+      "org": "Federal Aviation Administration",
+      "logo": "/assets/img/resume/faa.jpg",
+      "issued": "Jul 2018",
+      "credentialId": "4161479"
+    },
+    {
+      "name": "Student Pilot",
+      "org": "Federal Aviation Administration",
+      "logo": "/assets/img/resume/faa.jpg",
+      "issued": "Feb 2022",
+      "credentialId": "4791859"
+    }
+  ]
+}

@@ -57,6 +57,18 @@
             </li>
           </ul>
         </li>
+
+        <li>
+          <a href="/resume/" class="nav-link"{% if page.url == "/resume/" %} aria-current="page"{% endif %}
+            >Resume</a
+          >
+        </li>
+
+        <li>
+          <a href="/links/" class="nav-link"{% if page.url == "/links/" %} aria-current="page"{% endif %}
+            >Links</a
+          >
+        </li>
       </ul>
     </nav>
 
@@ -77,18 +89,28 @@
         <span class="visually-hidden">Dark theme</span>
       </button>
 
+      {# Same destinations, order and icons as /links/, which is where they go
+         when there is room for names. #}
       <a
         class="social-link"
         href="https://www.linkedin.com/in/adrianpadillavega/"
         rel="me noopener"
         target="_blank"
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path
-            d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4v11H3v-11Zm6.5 0h3.84v1.5h.05a4.2 4.2 0 0 1 3.78-2.08c4.04 0 4.79 2.66 4.79 6.12v5.46h-4v-4.84c0-1.5-.03-3.43-2.09-3.43-2.09 0-2.41 1.63-2.41 3.32v4.95h-3.96v-11Z"
-          />
-        </svg>
+        {% include "icons/linkedin.njk" %}
         <span class="visually-hidden">LinkedIn (opens in a new tab)</span>
+      </a>
+      <a class="social-link" href="https://github.com/mxwlf/" rel="me noopener" target="_blank">
+        {% include "icons/github.njk" %}
+        <span class="visually-hidden">GitHub (opens in a new tab)</span>
+      </a>
+      <a class="social-link" href="https://www.instagram.com/_mxwolf_/" rel="me noopener" target="_blank">
+        {% include "icons/instagram.njk" %}
+        <span class="visually-hidden">Instagram (opens in a new tab)</span>
+      </a>
+      <a class="social-link" href="https://cal.com/adrian/" rel="me noopener" target="_blank">
+        {% include "icons/calendar.njk" %}
+        <span class="visually-hidden">Scheduling page (opens in a new tab)</span>
       </a>
     </div>
   </div>
