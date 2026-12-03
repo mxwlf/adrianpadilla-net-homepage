@@ -86,6 +86,9 @@ export function writeTerminalContent(output, pages) {
   }
   for (const entry of entries.values()) {
     if (entry.kind === "directory") {
+      if (entries.has(entry.path + ".md")) {
+        throw new Error("Terminal file and directory share a path at " + entry.path);
+      }
       entry.canonicalUrl = entries.get(entry.path + "/README.md")?.canonicalUrl ?? null;
     }
   }
