@@ -3,6 +3,8 @@ import { expect, test } from "@playwright/test";
 
 const hosting = JSON.parse(readFileSync("staticwebapp.config.json", "utf8"));
 
+test.use({ launchOptions: { ignoreDefaultArgs: ["--disable-popup-blocking"] } });
+
 test.beforeEach(async ({ baseURL, context }) => {
   await context.route("https://www.googletagmanager.com/**", (route) =>
     route.fulfill({ status: 204 })
@@ -59,9 +61,18 @@ test("the homepage boots the terminal under its Azure browser policies", async (
   await page.keyboard.type("cat about/me.md | grep 'I am'");
   await page.keyboard.press("Enter");
   await expect(screen).toContainText("I am Adrian Padilla Vega.");
-  await page.keyboard.type("open about/me.md");
+  const newTab = page.context().waitForEvent("page");
+  await page.keyboard.type("cd about; open me.md");
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL("/about/me/");
+  const opened = await newTab;
+  await expect(opened).toHaveURL("/about/me/");
+  expect(await opened.evaluate(() => window.opener)).toBeNull();
+  await expect(page).toHaveURL("/");
+  await opened.close();
+  await input.focus();
+  await page.keyboard.type("pwd");
+  await page.keyboard.press("Enter");
+  await expect(screen).toContainText("/home/visitor/about");
 });
 
 test("the mobile homepage starts automatically and reloads to a fresh prompt", async ({ page }) => {
