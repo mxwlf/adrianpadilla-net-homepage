@@ -4,6 +4,16 @@ Maintained by [release-please](https://github.com/googleapis/release-please) fro
 [Conventional Commits](https://www.conventionalcommits.org/). Do not edit by hand —
 a release pull request rewrites the sections below it.
 
+## [1.5.1](https://github.com/mxwlf/adrianpadilla-net-homepage/compare/v1.5.0...v1.5.1) (2026-12-03)
+
+
+### Fixes
+
+* **deps:** bump cross-spawn, glob, minimatch and node-forge for OSV advisories ([3db5578](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/3db55785b8e8e250366d6f3a459caf3d044b215e))
+* **deps:** bump cross-spawn, glob, minimatch and node-forge for OSV advisories ([91dba2e](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/91dba2e37552694010f852362507845187717cbf))
+* **security:** raise HSTS max-age to one month ([d3c4e27](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/d3c4e27bc6d199738862aa9f04bd7b13336881ac))
+* **security:** raise HSTS max-age to one month ([1204364](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/12043645b30f4bb064c24c1d17c7877be6322521)), closes [#116](https://github.com/mxwlf/adrianpadilla-net-homepage/issues/116)
+
 ## [1.5.0](https://github.com/mxwlf/adrianpadilla-net-homepage/compare/v1.4.3...v1.5.0) (2026-11-25)
 
 
