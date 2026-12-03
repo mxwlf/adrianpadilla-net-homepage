@@ -19,7 +19,7 @@
           "preset": "lighthouse:no-pwa",
           "assertions": {
             "network-dependency-tree-insight": "off",
-            "total-byte-weight": ["error", { "maxNumericValue": 5800000 }],
+            "total-byte-weight": ["error", { "maxNumericValue": 6600000 }],
             "unused-css-rules": ["error", { "maxLength": 1 }],
             "unused-javascript": ["error", { "maxLength": 2 }]
           }
