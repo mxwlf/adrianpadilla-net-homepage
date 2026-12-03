@@ -4,6 +4,16 @@ Maintained by [release-please](https://github.com/googleapis/release-please) fro
 [Conventional Commits](https://www.conventionalcommits.org/). Do not edit by hand —
 a release pull request rewrites the sections below it.
 
+## [1.6.0](https://github.com/mxwlf/adrianpadilla-net-homepage/compare/v1.5.1...v1.6.0) (2026-12-03)
+
+
+### Features
+
+* add GitHub, Instagram and scheduling links to the header ([1687137](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/16871371f387ed8ce168c037cd4bcd32aeb7be01))
+* add resume and links pages ([1452c07](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/1452c07173c6b04c99551c8256dcdfb1080a72aa))
+* add resume and links pages ([a183e29](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/a183e29173955120d19b738cb8fb10fa05ce9a2b))
+* open the links page and the footer version link in a new tab ([150ac2a](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/150ac2af1d4c729eb7f616b20552f2d06b35aebf))
+
 ## [1.5.1](https://github.com/mxwlf/adrianpadilla-net-homepage/compare/v1.5.0...v1.5.1) (2026-12-03)
 
 
