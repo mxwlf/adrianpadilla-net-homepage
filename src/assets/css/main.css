@@ -514,7 +514,7 @@ main {
   border-top: 1px solid var(--color-rule);
 }
 
-.link-icon {
+.link-list svg {
   grid-row: span 2;
   width: 20px;
   height: 20px;
@@ -642,8 +642,11 @@ main {
     margin-top: 0;
   }
 
+  /* Five 24px buttons share the logo's row; at the desktop gap they would push
+     onto a row of their own. */
   .header-actions {
     flex: 1 1 auto;
+    column-gap: 12px;
   }
 
   .hero {
@@ -687,6 +690,16 @@ main {
      hidden, which made the whole page scroll sideways. */
   .submenu {
     width: max-content;
+  }
+
+  /* Logo plus five header buttons fit a 320px phone only with these gaps.
+     The buttons stay 24px, the WCAG 2.2 minimum target size. */
+  .header-inner {
+    column-gap: 16px;
+  }
+
+  .header-actions {
+    column-gap: 8px;
   }
 
   .hero-greeting,

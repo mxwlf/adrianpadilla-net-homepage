@@ -98,3 +98,20 @@ test.describe("Theme toggle", () => {
     await context.close();
   });
 });
+
+test.describe("Social links", () => {
+  // The header icons are a compact copy of /links/; this keeps the two lists
+  // from drifting apart when one of them is edited.
+  test("match the links page and open in a new tab", async ({ page }) => {
+    await page.goto("/links/");
+    const hrefs = (selector: string) =>
+      page.locator(selector).evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+
+    expect(await hrefs(".header-actions a")).toEqual(await hrefs(".link-list a"));
+
+    for (const link of await page.locator(".header-actions a").all()) {
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAccessibleName(/\(opens in a new tab\)$/);
+    }
+  });
+});
