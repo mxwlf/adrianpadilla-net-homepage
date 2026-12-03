@@ -376,7 +376,9 @@ main {
   position: relative;
   display: flex;
   align-items: center;
-  height: 800px;
+  max-width: 1120px;
+  height: 460px;
+  margin-inline: auto;
   overflow: hidden;
   background-color: #111;
 }
@@ -432,6 +434,22 @@ main {
 
 .hero[data-terminal="ready"] .hero-inner {
   opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-inner {
+    transition:
+      opacity 3s ease,
+      visibility 3s;
+  }
+
+  .hero-image {
+    transition:
+      opacity 3s ease,
+      filter 3s ease,
+      transform 3s ease;
+  }
 }
 
 .hero-greeting,
@@ -605,12 +623,6 @@ main {
 
 /* === Responsive ===
    Breakpoints follow the design's: the hero and its type step down together. */
-@media (width <= 1599px) {
-  .hero {
-    height: 600px;
-  }
-}
-
 @media (width <= 1199px) {
   :root {
     --gutter: 40px;
@@ -618,10 +630,6 @@ main {
 
   .nav-list {
     column-gap: 30px;
-  }
-
-  .hero {
-    height: 550px;
   }
 }
 

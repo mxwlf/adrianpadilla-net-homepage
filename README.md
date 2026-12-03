@@ -79,8 +79,9 @@ the pinned browser archive in `terminal-runtime/` and serves it from a
 versioned `/terminal/` path. The release pipeline packages the assets and
 applies the frame's Azure configuration in both environments.
 
-Lighthouse caps the homepage’s total transfer at 5.8 MB and allows one
-additional xterm CSS and JavaScript finding. The performance score and the
+Lighthouse caps the homepage’s total transfer at 6.6 MB to account for
+the guest utilities and image assets. The homepage allows one additional
+xterm CSS and JavaScript finding. The performance score and the
 budgets for the other pages use the existing thresholds.
 
 To refresh the runtime, build the guest in the emulator repository, run
