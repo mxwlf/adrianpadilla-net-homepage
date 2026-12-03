@@ -55,4 +55,9 @@ test("the export maps root and nested pages to hashed text and their canonical r
     () => writeTerminalContent(output, [...pages, pages[0]]),
     /duplicate terminal path/
   );
+  const conflict = { data: { terminalPath: "/about/work.md" }, url: "/work/", outputPath };
+  assert.throws(
+    () => writeTerminalContent(output, [...pages, conflict]),
+    /file and directory share a path/
+  );
 });
