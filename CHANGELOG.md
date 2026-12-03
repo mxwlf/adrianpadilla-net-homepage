@@ -4,6 +4,23 @@ Maintained by [release-please](https://github.com/googleapis/release-please) fro
 [Conventional Commits](https://www.conventionalcommits.org/). Do not edit by hand —
 a release pull request rewrites the sections below it.
 
+## [1.8.0](https://github.com/mxwlf/adrianpadilla-net-homepage/compare/v1.7.0...v1.8.0) (2026-12-03)
+
+
+### Features
+
+* polish the homepage terminal experience ([7534c9e](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/7534c9eaaaa5a1bf757287b309512a42e0a3627f))
+* polish the homepage terminal experience ([2c5622b](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/2c5622be8009384a5e8dc7772aaf5671d080228e))
+
+
+### Fixes
+
+* account for guest tools in the homepage transfer budget ([0164f9c](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/0164f9c844a105fe9474e1c3e6977d4be3c7ebfe))
+* open homepage terminal links in a new tab ([b4323e9](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/b4323e9527201345da54b51392c100282810bf77))
+* open homepage terminal links in a new tab ([65ea1d6](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/65ea1d60bffbd5283a0d588322c5518f6b7dd782))
+* preserve the terminal checksum file format ([5b7e55e](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/5b7e55e2649d90e9aeaab071e7ed9a495da31019))
+* ship extension-free terminal pages and hide the scrollbar ([79c5784](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/79c57846163fce1e88eba7392eb783a36b93f8c1))
+
 ## [1.7.0](https://github.com/mxwlf/adrianpadilla-net-homepage/compare/v1.6.0...v1.7.0) (2026-12-03)
 
 
