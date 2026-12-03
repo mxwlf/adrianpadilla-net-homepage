@@ -372,6 +372,11 @@ jobs:
           # poll above has proved this environment's host config is live.
           make check-headers URL="$url"
 
+          # A missing URL gets the site's own 404.html, with status 404 and
+          # every header this environment's config declares.
+          make check-not-found URL="$url" \
+            HOST_CONFIG=package/host-config/test/staticwebapp.config.json
+
       # Asserts the leak described at the top of this file has not returned.
       - name: Assert no staging environments were created
         env:

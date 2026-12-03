@@ -276,7 +276,7 @@ layout: layouts/minimal.njk
 
 ### The 404 page
 
-`src/pages/404.njk` uses `permalink: /404.html` and is served automatically by most static hosts when a URL is not found. Edit its content but do not change the permalink.
+`src/pages/404.njk` uses `permalink: /404.html` and is served automatically by most static hosts when a URL is not found. Azure Static Web Apps is not one of them: `responseOverrides` in `staticwebapp.config.json` points it there. Edit its content but do not change the permalink.
 
 ---
 

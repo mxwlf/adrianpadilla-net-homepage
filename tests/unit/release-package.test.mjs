@@ -13,6 +13,7 @@ const BASE_CONFIG = {
   routes: [
     { route: "/assets/*", headers: { "cache-control": "public, max-age=31536000, immutable" } },
   ],
+  responseOverrides: { 404: { rewrite: "/404.html" } },
   globalHeaders: {
     "Strict-Transport-Security": "max-age=300; includeSubDomains",
     "Content-Security-Policy": "default-src 'self'; object-src 'none';",
@@ -47,6 +48,7 @@ describe("host config variants", () => {
         BASE_CONFIG.globalHeaders["Strict-Transport-Security"]
       );
       assert.deepEqual(variant.routes, BASE_CONFIG.routes);
+      assert.deepEqual(variant.responseOverrides, BASE_CONFIG.responseOverrides);
     }
   });
 

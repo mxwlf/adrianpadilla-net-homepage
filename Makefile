@@ -82,7 +82,7 @@ INFRA_DIRS := $(wildcard infra/*/)
 .PHONY: all restore rebuild format format-check check validate test-unit test-e2e
 .PHONY: help setup venv check-python hooks \
         dev build clean clean-venv fmt lint lint-html test a11y lighthouse ci \
-        reports sbom package check-headers \
+        reports sbom package check-headers check-not-found \
         check-tofu tf-fmt tf-fmt-check tf-validate tf-bootstrap tf-init tf-plan tf-apply \
         test-env-status test-env-teardown test-env-restore \
         check-gh-actions-lock actions-lock actions-lock-verify actions-lock-verify-local \
@@ -189,6 +189,13 @@ lighthouse: build ## Run Lighthouse CI locally (lab budgets)
 check-headers: ## Assert the security headers a live site serves (URL=https://...)
 	@test -n "$(URL)" || { echo 'usage: make check-headers URL=https://adrianpadilla.net' >&2; exit 2; }
 	./scripts/check-security-headers.sh "$(URL)"
+
+# The committed base config is production's; release.yml passes the test variant.
+HOST_CONFIG ?= staticwebapp.config.json
+
+check-not-found: ## Assert a missing URL gets the site's 404 page, status and headers (URL=https://... [HOST_CONFIG=...])
+	@test -n "$(URL)" || { echo 'usage: make check-not-found URL=https://adrianpadilla.net [HOST_CONFIG=staticwebapp.config.json]' >&2; exit 2; }
+	./scripts/check-not-found.sh "$(URL)" "$(HOST_CONFIG)"
 
 # ---------------------------------------------------------------------------
 # RELEASE PACKAGING

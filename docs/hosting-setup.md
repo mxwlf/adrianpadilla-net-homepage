@@ -14,8 +14,11 @@ environment, each in its own Azure subscription:
 ## Where the headers live
 
 One file: **`staticwebapp.config.json`**, committed at the repository root. It
-holds the `routes` cache rules and the `globalHeaders` block — Content Security
-Policy, `Strict-Transport-Security`, `Permissions-Policy`.
+holds the `routes` cache rules, the `responseOverrides` rewrite that sends a
+missing URL to the site's own `404.html` with status 404, and the
+`globalHeaders` block — Content Security Policy, `Strict-Transport-Security`,
+`Permissions-Policy`. `make check-not-found` asserts that the 404 response
+carries every `globalHeaders` entry too.
 
 It is **not** copied into the build output. `scripts/release-package.mjs` reads
 it at packaging time and writes two variants into the release package:
