@@ -12,10 +12,13 @@
   The version is spelled out rather than rendered as a bare "v1.0.1", so it
   needs no visually-hidden label and no ARIA: "Version 1.0.1" reads correctly
   aloud and on screen, and works as link text that describes where it goes.
+  The only hidden text is the new-tab warning, as on the header's LinkedIn link.
 #}
 <footer class="site-footer">
   <p class="footer-text">&copy; {{ build.year }} {{ site.author }}. All rights reserved.</p>
   <p class="footer-version">
-    <a href="{{ site.repository }}/releases/tag/v{{ build.version }}">Version {{ build.version }}</a>
+    <a href="{{ site.repository }}/releases/tag/v{{ build.version }}" rel="noopener" target="_blank"
+      >Version {{ build.version }}<span class="visually-hidden"> (opens in a new tab)</span></a
+    >
   </p>
 </footer>

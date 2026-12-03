@@ -63,6 +63,11 @@ test.describe("Navigation", () => {
       "https://www.instagram.com/_mxwolf_/",
       "https://cal.com/adrian/",
     ]);
+
+    for (const link of await page.locator(".link-list a").all()) {
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAccessibleName(/\(opens in a new tab\)$/);
+    }
   });
 
   test("404 page works", async ({ page }) => {
