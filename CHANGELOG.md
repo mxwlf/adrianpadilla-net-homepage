@@ -4,6 +4,51 @@ Maintained by [release-please](https://github.com/googleapis/release-please) fro
 [Conventional Commits](https://www.conventionalcommits.org/). Do not edit by hand —
 a release pull request rewrites the sections below it.
 
+## [1.8.0](https://github.com/mxwlf/adrianpadilla-net-homepage/compare/v1.7.0...v1.8.0) (2026-12-03)
+
+
+### Features
+
+* polish the homepage terminal experience ([7534c9e](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/7534c9eaaaa5a1bf757287b309512a42e0a3627f))
+* polish the homepage terminal experience ([2c5622b](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/2c5622be8009384a5e8dc7772aaf5671d080228e))
+
+
+### Fixes
+
+* account for guest tools in the homepage transfer budget ([0164f9c](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/0164f9c844a105fe9474e1c3e6977d4be3c7ebfe))
+* open homepage terminal links in a new tab ([b4323e9](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/b4323e9527201345da54b51392c100282810bf77))
+* open homepage terminal links in a new tab ([65ea1d6](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/65ea1d60bffbd5283a0d588322c5518f6b7dd782))
+* preserve the terminal checksum file format ([5b7e55e](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/5b7e55e2649d90e9aeaab071e7ed9a495da31019))
+* ship extension-free terminal pages and hide the scrollbar ([79c5784](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/79c57846163fce1e88eba7392eb783a36b93f8c1))
+
+## [1.7.0](https://github.com/mxwlf/adrianpadilla-net-homepage/compare/v1.6.0...v1.7.0) (2026-12-03)
+
+
+### Features
+
+* embed the Linux terminal on the homepage ([8a6d89c](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/8a6d89c4b44c84f9a299a3e289f47f48b59d1171))
+* embed the Linux terminal on the homepage ([3ebfd8d](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/3ebfd8d639651389e70fcd1ea18acc046c002373))
+
+## [1.6.0](https://github.com/mxwlf/adrianpadilla-net-homepage/compare/v1.5.1...v1.6.0) (2026-12-03)
+
+
+### Features
+
+* add GitHub, Instagram and scheduling links to the header ([1687137](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/16871371f387ed8ce168c037cd4bcd32aeb7be01))
+* add resume and links pages ([1452c07](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/1452c07173c6b04c99551c8256dcdfb1080a72aa))
+* add resume and links pages ([a183e29](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/a183e29173955120d19b738cb8fb10fa05ce9a2b))
+* open the links page and the footer version link in a new tab ([150ac2a](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/150ac2af1d4c729eb7f616b20552f2d06b35aebf))
+
+## [1.5.1](https://github.com/mxwlf/adrianpadilla-net-homepage/compare/v1.5.0...v1.5.1) (2026-12-03)
+
+
+### Fixes
+
+* **deps:** bump cross-spawn, glob, minimatch and node-forge for OSV advisories ([3db5578](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/3db55785b8e8e250366d6f3a459caf3d044b215e))
+* **deps:** bump cross-spawn, glob, minimatch and node-forge for OSV advisories ([91dba2e](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/91dba2e37552694010f852362507845187717cbf))
+* **security:** raise HSTS max-age to one month ([d3c4e27](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/d3c4e27bc6d199738862aa9f04bd7b13336881ac))
+* **security:** raise HSTS max-age to one month ([1204364](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/12043645b30f4bb064c24c1d17c7877be6322521)), closes [#116](https://github.com/mxwlf/adrianpadilla-net-homepage/issues/116)
+
 ## [1.5.0](https://github.com/mxwlf/adrianpadilla-net-homepage/compare/v1.4.3...v1.5.0) (2026-11-25)
 
 

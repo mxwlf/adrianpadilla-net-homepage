@@ -9,7 +9,7 @@ const VERSION = readFileSync(new URL("../../version.txt", import.meta.url), "utf
 test.describe("Footer version", () => {
   test("the homepage shows the released version", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator(".footer-version")).toHaveText(`Version ${VERSION}`);
+    await expect(page.locator(".footer-version")).toContainText(`Version ${VERSION}`);
   });
 
   // The footer is a shared partial, so this is really asserting that nothing
@@ -46,7 +46,14 @@ test.describe("Footer version", () => {
       "href",
       `https://github.com/mxwlf/adrianpadilla-net-homepage/releases/tag/v${VERSION}`
     );
-    await expect(link).toHaveText(`Version ${VERSION}`);
+    await expect(link).toContainText(`Version ${VERSION}`);
+  });
+
+  test("it opens in a new tab and says so", async ({ page }) => {
+    await page.goto("/");
+    const link = page.locator(".footer-version a");
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAccessibleName(`Version ${VERSION} (opens in a new tab)`);
   });
 
   test("the link is reachable by keyboard and has a visible focus ring", async ({ page }) => {

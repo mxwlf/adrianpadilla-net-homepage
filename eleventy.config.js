@@ -4,6 +4,9 @@ import path from "node:path";
 
 import CleanCSS from "clean-css";
 
+import { writeTerminalContent } from "./scripts/terminal-content.mjs";
+import { configureTerminal } from "./scripts/terminal-assets.mjs";
+
 const ASSET_SRC_DIR = "src/assets";
 const OUTPUT_DIR = "dist";
 const HASH_LENGTH = 8;
@@ -108,6 +111,7 @@ function collectAssets() {
 }
 
 export default function (eleventyConfig) {
+  configureTerminal(eleventyConfig);
   const assets = collectAssets();
   const hashedUrls = Object.fromEntries(assets.map((a) => [a.url, a.hashedUrl]));
 
@@ -139,6 +143,15 @@ export default function (eleventyConfig) {
   }
 
   eleventyConfig.addPassthroughCopy("src/static");
+
+  let terminalPages;
+  eleventyConfig.addCollection("terminalPages", (collection) => {
+    terminalPages = collection.getAll().filter((page) => Object.hasOwn(page.data, "terminalPath"));
+    return terminalPages;
+  });
+  eleventyConfig.on("eleventy.after", ({ directories, outputMode }) => {
+    if (outputMode === "fs") writeTerminalContent(directories.output, terminalPages);
+  });
 
   // Clients that ask for /favicon.ico without reading the markup — feed
   // readers, link unfurlers, bookmark tools — only ever look at the site root,
