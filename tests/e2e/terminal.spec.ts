@@ -1,0 +1,124 @@
+import { readFileSync } from "node:fs";
+import { expect, test } from "@playwright/test";
+
+const hosting = JSON.parse(readFileSync("staticwebapp.config.json", "utf8"));
+
+test.beforeEach(async ({ baseURL, context }) => {
+  await context.route("https://www.googletagmanager.com/**", (route) =>
+    route.fulfill({ status: 204 })
+  );
+  await context.route(baseURL + "/**", async (route) => {
+    const { pathname } = new URL(route.request().url());
+    const terminal = pathname.startsWith("/terminal/") && /\.(mjs|html)$/.test(pathname);
+    if (pathname !== "/" && !terminal) return route.continue();
+    const response = await route.fetch();
+    const headers = { ...hosting.globalHeaders, ...(terminal ? hosting.routes[0].headers : {}) };
+    await route.fulfill({
+      response,
+      headers: {
+        ...response.headers(),
+        ...Object.fromEntries(
+          Object.entries(headers).map(([key, value]) => [key.toLowerCase(), value])
+        ),
+      },
+    });
+  });
+});
+
+test("the homepage boots the terminal under its Azure browser policies", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto("/");
+  const hero = page.locator(".hero");
+  const copy = hero.locator(".hero-inner");
+  await expect(copy).toHaveCSS("opacity", "1");
+  await expect(hero).toHaveAttribute("data-terminal", "ready", { timeout: 60_000 });
+  await expect(copy).toHaveCSS("opacity", "0");
+  await expect(hero.locator(".hero-image")).toHaveCSS("filter", "blur(12px)");
+  await expect(hero.locator(".hero-image")).toHaveCSS("opacity", "0.7");
+  await expect(page.locator("body")).toBeFocused();
+
+  const terminal = page.frameLocator('iframe[title="Linux terminal"]');
+  const screen = terminal.locator(".xterm-accessibility-tree");
+  const input = terminal.locator(".xterm-helper-textarea");
+  await expect(screen).toContainText("visitor@adrianpadilla.net");
+  await expect(screen).toContainText("Some cmds to try: ls, cat, open");
+  await expect(screen).toContainText(/\uE0B6visitor\s\uE0B0\s~\s\uE0B0{4}\s\d{2}:\d{2}\s\uE0B0/);
+  const fonts = await terminal
+    .locator("html")
+    .evaluate((root) =>
+      Array.from(root.ownerDocument.fonts).map(({ family, status }) => ({ family, status }))
+    );
+  expect(fonts).toContainEqual({ family: "Powerline", status: "loaded" });
+  await expect(terminal.locator(".xterm-cursor-outline")).toHaveCSS("animation-duration", "1s");
+  await input.focus();
+  await page.keyboard.press("Shift+Escape");
+  await expect(
+    page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Home" })
+  ).toBeFocused();
+  await input.focus();
+  await page.keyboard.type("cat about/me.md | grep 'I am'");
+  await page.keyboard.press("Enter");
+  await expect(screen).toContainText("I am Adrian Padilla Vega.");
+  await page.keyboard.type("open about/me.md");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/about/me/");
+});
+
+test("the mobile homepage starts automatically and reloads to a fresh prompt", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto("/");
+  const hero = page.locator(".hero");
+  await expect(hero).toHaveAttribute("data-terminal", "ready", { timeout: 60_000 });
+  await page.reload();
+  await expect(hero).toHaveAttribute("data-terminal", "ready", { timeout: 60_000 });
+  await expect(page.locator("body")).toBeFocused();
+  await expect(
+    page.frameLocator('iframe[title="Linux terminal"]').locator(".xterm-cursor-outline")
+  ).toBeVisible();
+});
+
+test("the hero keeps its colors in both themes before and after boot", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.goto("/");
+  const hero = page.locator(".hero");
+  const toggle = page.locator("#theme-toggle");
+  await expect(hero).toHaveAttribute("data-terminal", "preview");
+  const bounds = await hero.boundingBox();
+  if (!bounds) throw new Error("The hero must be visible");
+  // Sample the photo away from the terminal text, cursor, and controls.
+  const capture = () =>
+    page.screenshot({
+      clip: {
+        x: bounds.x + bounds.width * 0.75,
+        y: bounds.y + bounds.height - 32,
+        width: 16,
+        height: 16,
+      },
+    });
+
+  const lightPreview = await capture();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  expect((await capture()).equals(lightPreview), "The preview photo keeps its colors").toBe(true);
+
+  const frame = page.frameLocator('iframe[title="Linux terminal"]');
+  await frame.getByRole("button", { name: "Start session" }).click();
+  await expect(hero).toHaveAttribute("data-terminal", "ready", { timeout: 60_000 });
+  const darkTerminal = await capture();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  expect((await capture()).equals(darkTerminal), "The blurred photo keeps its colors").toBe(true);
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("the original banner and site navigation remain available", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Adrian Padilla" })).toBeVisible();
+    await expect(page.locator(".hero-image")).toBeVisible();
+    await expect(page.getByTitle("Linux terminal")).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
+  });
+});

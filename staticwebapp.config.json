@@ -1,6 +1,21 @@
 {
   "routes": [
     {
+      "route": "/terminal/*",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "Content-Security-Policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'none';",
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-Robots-Tag": "noindex"
+      }
+    },
+    {
+      "route": "/terminal-content/index.json",
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
       "route": "/assets/*",
       "headers": {
         "cache-control": "public, max-age=31536000, immutable"
@@ -13,6 +28,11 @@
       }
     }
   ],
+  "mimeTypes": {
+    ".mjs": "text/javascript",
+    ".wasm": "application/wasm",
+    ".gz": "application/gzip"
+  },
   "globalHeaders": {
     "Permissions-Policy": "accelerometer=(), ambient-light-sensor=(), autoplay=(), battery=(), camera=(), display-capture=(), document-domain=(), encrypted-media=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), geolocation=(), gyroscope=(), keyboard-map=(), magnetometer=(), microphone=(), midi=(), navigation-override=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), usb=(), xr-spatial-tracking=(), clipboard-read=(), clipboard-write=(), gamepad=(), speaker-selection=()",
     "Strict-Transport-Security": "max-age=2592001; includeSubDomains",

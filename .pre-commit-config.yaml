@@ -40,6 +40,8 @@ repos:
       - id: end-of-file-fixer
       - id: check-yaml
       - id: check-added-large-files
+        # The homepage build includes the pinned browser guest as a release input.
+        exclude: ^terminal-runtime/adrianpadilla-net-distro-web\.tar\.gz$
       - id: check-case-conflict
       - id: check-illegal-windows-names
       - id: check-merge-conflict

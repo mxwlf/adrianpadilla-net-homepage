@@ -13,8 +13,9 @@ async function listHtmlFiles(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   for (const e of entries) {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) out.push(...(await listHtmlFiles(p)));
-    else if (e.isFile() && e.name.endsWith(".html")) out.push(p);
+    if (e.isDirectory() && p !== path.join(DIST_DIR, "terminal")) {
+      out.push(...(await listHtmlFiles(p)));
+    } else if (e.isFile() && e.name.endsWith(".html")) out.push(p);
   }
   return out;
 }

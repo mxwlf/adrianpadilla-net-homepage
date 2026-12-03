@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const port = Number(process.env.PLAYWRIGHT_PORT ?? 4173);
+
 export default defineConfig({
   outputDir: "test-results/e2e",
   testDir: "tests/e2e",
@@ -9,13 +11,19 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: "line",
   use: {
-    baseURL: "http://localhost:4173",
+    baseURL: `http://localhost:${port}`,
     trace: "on-first-retry",
   },
   projects: [
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      name: "mobile-webkit",
+      testMatch: "terminal.spec.ts",
+      grep: /the mobile homepage/,
+      use: { ...devices["iPhone 13"] },
     },
   ],
   webServer: {
@@ -24,8 +32,8 @@ export default defineConfig({
     // by Dependabot and seen by osv-scan, while a download at test time is
     // neither. `--no` says "never fetch it" -- but it is the dependency that
     // makes that hold, because npx will quietly run a copy from its own cache.
-    command: "npm exec --no -- serve dist -l 4173",
-    port: 4173,
+    command: `npm exec --no -- serve dist -l ${port}`,
+    port,
     reuseExistingServer: !process.env.CI,
   },
 });

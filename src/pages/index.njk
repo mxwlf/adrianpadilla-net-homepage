@@ -3,6 +3,7 @@ layout: layouts/base.njk
 title: Home
 description: Personal homepage of Adrian Padilla Vega, at adrianpadilla.net.
 permalink: /
+terminalPath: /README.md
 ---
 
 {# The portrait is a real <img> rather than a CSS background so that the
@@ -45,4 +46,8 @@ permalink: /
     <h1 class="hero-name">Adrian Padilla</h1>
     <p class="hero-alias">a.k.a. mxWolf</p>
   </div>
+  <template id="hero-terminal">
+    <iframe class="hero-terminal" title="Linux terminal" src="{{ terminalFrame }}"></iframe>
+  </template>
+  <script src="{{ '/assets/js/hero-terminal.js' | asset }}" defer></script>
 </section>
