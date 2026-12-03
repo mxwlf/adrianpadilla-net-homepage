@@ -3,6 +3,8 @@ import { expect, test } from "@playwright/test";
 
 const hosting = JSON.parse(readFileSync("staticwebapp.config.json", "utf8"));
 
+test.use({ launchOptions: { ignoreDefaultArgs: ["--disable-popup-blocking"] } });
+
 test.beforeEach(async ({ baseURL, context }) => {
   await context.route("https://www.googletagmanager.com/**", (route) =>
     route.fulfill({ status: 204 })
@@ -56,12 +58,38 @@ test("the homepage boots the terminal under its Azure browser policies", async (
     page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Home" })
   ).toBeFocused();
   await input.focus();
-  await page.keyboard.type("cat about/me.md | grep 'I am'");
+  await page.keyboard.type("ls -1");
+  await page.keyboard.press("Enter");
+  for (const name of ["README", "about", "links", "resume"]) {
+    await expect(screen.getByText(name, { exact: true })).toBeVisible();
+  }
+  await expect(screen).not.toContainText(".md");
+  await page.keyboard.type("cat about/me | grep 'I am'");
   await page.keyboard.press("Enter");
   await expect(screen).toContainText("I am Adrian Padilla Vega.");
-  await page.keyboard.type("open about/me.md");
+  const newTab = page.context().waitForEvent("page");
+  await page.keyboard.type("cd about; open me");
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL("/about/me/");
+  const opened = await newTab;
+  await expect(opened).toHaveURL("/about/me/");
+  expect(await opened.evaluate(() => window.opener)).toBeNull();
+  await expect(page).toHaveURL("/");
+  await opened.close();
+  await input.focus();
+  await page.keyboard.type("pwd");
+  await page.keyboard.press("Enter");
+  await expect(screen).toContainText("/home/visitor/about");
+
+  await page.keyboard.type("print -l row-{1..100}");
+  await page.keyboard.press("Enter");
+  await expect(screen.getByText("row-100", { exact: true })).toBeVisible();
+  await terminal.locator(".xterm-screen").hover();
+  await page.mouse.wheel(0, -1000);
+  await expect(screen.getByText("row-100", { exact: true })).toHaveCount(0);
+  await expect(terminal.locator(".xterm-scrollable-element > .scrollbar.vertical")).toHaveCSS(
+    "display",
+    "none"
+  );
 });
 
 test("the mobile homepage starts automatically and reloads to a fresh prompt", async ({ page }) => {
