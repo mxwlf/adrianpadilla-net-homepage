@@ -235,6 +235,8 @@ jobs:
             exit 1
           fi
 
+          make check-missing-page URL="$url" HOST_CONFIG=prod
+
       - name: Assert no staging environments were created
         env:
           NAME: ${{ vars.PROD_STATIC_WEB_APP_NAME }}
