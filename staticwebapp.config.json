@@ -28,6 +28,9 @@
       }
     }
   ],
+  "responseOverrides": {
+    "404": { "rewrite": "/404.html" }
+  },
   "mimeTypes": {
     ".mjs": "text/javascript",
     ".wasm": "application/wasm",

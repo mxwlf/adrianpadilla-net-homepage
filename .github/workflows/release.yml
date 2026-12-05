@@ -371,6 +371,7 @@ jobs:
           # value it overrides, shows up here first. Safe to run only now: the
           # poll above has proved this environment's host config is live.
           make check-headers URL="$url"
+          make check-missing-page URL="$url" HOST_CONFIG=test
 
           frame=$(curl -fsS "$url" | sed -nE 's|.*src="(/terminal/[0-9a-f]{16}/frame\.html)".*|\1|p')
           test -n "$frame"
