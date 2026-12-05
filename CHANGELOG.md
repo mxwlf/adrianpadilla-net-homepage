@@ -4,6 +4,14 @@ Maintained by [release-please](https://github.com/googleapis/release-please) fro
 [Conventional Commits](https://www.conventionalcommits.org/). Do not edit by hand —
 a release pull request rewrites the sections below it.
 
+## [1.8.1](https://github.com/mxwlf/adrianpadilla-net-homepage/compare/v1.8.0...v1.8.1) (2026-12-05)
+
+
+### Fixes
+
+* serve the branded page for missing URLs ([cc9c2f5](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/cc9c2f533775612223407fbbbd8d0addd0829f37))
+* serve the branded page for missing URLs ([7da2c74](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/7da2c74ee15787d392e009c3c093cff19f9fe633))
+
 ## [1.8.0](https://github.com/mxwlf/adrianpadilla-net-homepage/compare/v1.7.0...v1.8.0) (2026-12-03)
 
 
