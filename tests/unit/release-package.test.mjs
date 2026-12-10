@@ -1,5 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import {
   buildManifest,
@@ -30,6 +31,17 @@ describe("host config variants", () => {
 
     assert.equal(test.globalHeaders["X-Robots-Tag"], "noindex, nofollow");
     assert.ok(!("X-Robots-Tag" in prod.globalHeaders), "production must stay indexable");
+  });
+
+  it("ships the branded 404 rewrite without a status override in both variants", () => {
+    const base = JSON.parse(
+      readFileSync(new URL("../../staticwebapp.config.json", import.meta.url))
+    );
+    const { prod, test } = hostConfigVariants(base);
+
+    for (const variant of [prod, test]) {
+      assert.deepEqual(variant.responseOverrides?.["404"], { rewrite: "/404.html" });
+    }
   });
 
   // The whole point of deriving both from one file: a CSP or HSTS change lands

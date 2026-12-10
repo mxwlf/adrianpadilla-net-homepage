@@ -70,11 +70,11 @@ test.describe("Navigation", () => {
     }
   });
 
-  test("404 page works", async ({ page }) => {
+  test("missing URLs return the branded 404 page", async ({ page }) => {
     const response = await page.goto("/this-page-does-not-exist/");
-    // Static servers may return 200 with 404 content or actual 404
-    // Check that the page loads without crashing
-    expect(response?.status()).toBeDefined();
+    // serve supplies 404.html locally. The deployed smoke test covers SWA routing.
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("404 — Page Not Found");
   });
 
   test("skip link is present", async ({ page }) => {
