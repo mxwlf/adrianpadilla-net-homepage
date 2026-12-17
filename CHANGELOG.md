@@ -4,6 +4,16 @@ Maintained by [release-please](https://github.com/googleapis/release-please) fro
 [Conventional Commits](https://www.conventionalcommits.org/). Do not edit by hand —
 a release pull request rewrites the sections below it.
 
+## [1.8.2](https://github.com/mxwlf/adrianpadilla-net-homepage/compare/v1.8.1...v1.8.2) (2026-12-17)
+
+
+### Fixes
+
+* check missing page ([8228527](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/822852771c1146db5afbaeff9315181b1132e176))
+* check missing page ([af3254b](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/af3254ba829a18a4cc6880913b528d6f28db5730))
+* **deps:** bump semver to 7.8.6 for GHSA-rfgr-cjwv-66j6 ([7e77359](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/7e7735917ac9c8af192792fc2d692989ff8eaa4b))
+* **deps:** bump semver to 7.8.6 for GHSA-rfgr-cjwv-66j6 ([9195920](https://github.com/mxwlf/adrianpadilla-net-homepage/commit/9195920c7d19e54ed556d64d73b40bf2a0eadc78))
+
 ## [1.8.1](https://github.com/mxwlf/adrianpadilla-net-homepage/compare/v1.8.0...v1.8.1) (2026-12-05)
 
 
