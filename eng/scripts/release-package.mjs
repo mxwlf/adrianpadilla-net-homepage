@@ -38,7 +38,7 @@ import {
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
 const DIST_DIR = path.join(ROOT, "dist");
 const REPORTS_DIR = path.join(ROOT, "reports");
@@ -61,7 +61,7 @@ const MANIFEST_FIELDS = [
 ];
 
 // ---------------------------------------------------------------------------
-// Pure logic (unit-tested in tests/unit/release-package.test.mjs)
+// Pure logic (unit-tested in eng/tests/release-package.test.mjs)
 // ---------------------------------------------------------------------------
 
 // Both host configs are derived from the one committed base file so a CSP or

@@ -58,12 +58,12 @@ else
 VENV_BIN := $(VENV)/bin
 endif
 PRE_COMMIT := $(VENV_BIN)/pre-commit
-# Marker file recording that requirements-dev.txt has been installed into
+# Marker file recording that eng/requirements-dev.txt has been installed into
 # .venv; makes `venv` a no-op until the requirements change.
 VENV_STAMP := $(VENV)/.requirements-installed
 
-RULESETS := ./scripts/github-rulesets.sh
-ENVIRONMENTS := ./scripts/github-environments.sh
+RULESETS := ./eng/scripts/github-rulesets.sh
+ENVIRONMENTS := ./eng/scripts/github-environments.sh
 
 # OpenTofu, for the environments in infra/*/. Not installed by
 # `make setup` — it is a separate toolchain, like `gh`.
@@ -102,11 +102,11 @@ setup: venv ## Create .venv and configure the repo's git config + commit hooks
 
 venv: $(VENV_STAMP) ## Create/update the repo-local virtualenv (.venv) with the pinned tooling
 
-$(VENV_STAMP): requirements-dev.txt
+$(VENV_STAMP): eng/requirements-dev.txt
 	@$(MAKE) --no-print-directory check-python
 	$(PYTHON) -m venv $(VENV)
 	$(VENV_BIN)/python -m pip install --disable-pip-version-check --upgrade pip
-	$(VENV_BIN)/python -m pip install --disable-pip-version-check --require-virtualenv -r requirements-dev.txt
+	$(VENV_BIN)/python -m pip install --disable-pip-version-check --require-virtualenv -r eng/requirements-dev.txt
 	@touch $@
 
 check-python: ## Verify the interpreter used to build .venv is new enough
@@ -153,10 +153,10 @@ build: ## Build the site into dist/ and generate the sitemap
 	# html-validate run once per build -- and `make package` builds, then runs
 	# `report:html` over the same dist/, so the same tool graded the same bytes
 	# twice in the same job, seconds apart. Validation is `lint-html` now: once
-	# in `ci`, once in report form in `reports`. See docs/pipeline-map.md.
+	# in `ci`, once in report form in `reports`. See eng/docs/pipeline-map.md.
 	rm -rf dist
 	npm run build
-	node scripts/generate-sitemap.mjs
+	node eng/scripts/generate-sitemap.mjs
 
 format: fmt tf-fmt ## Format site files and infrastructure
 
@@ -188,17 +188,17 @@ lighthouse: build ## Run Lighthouse CI locally (lab budgets)
 
 check-headers: ## Assert the security headers a live site serves (URL=https://...)
 	@test -n "$(URL)" || { echo 'usage: make check-headers URL=https://adrianpadilla.net' >&2; exit 2; }
-	./scripts/check-security-headers.sh "$(URL)"
+	./eng/scripts/check-security-headers.sh "$(URL)"
 
 check-missing-page: ## Smoke-test a missing URL on the deployed site (URL=... HOST_CONFIG=test|prod)
-	node scripts/check-missing-page.mjs "$(URL)" "$(HOST_CONFIG)"
+	node eng/scripts/check-missing-page.mjs "$(URL)" "$(HOST_CONFIG)"
 
 # ---------------------------------------------------------------------------
 # RELEASE PACKAGING
 # ---------------------------------------------------------------------------
 # The pipeline builds ONCE and promotes the result. These targets turn a build
 # into the versioned package that the test environment and production both
-# deploy from, so a promotion never rebuilds. See scripts/release-package.mjs.
+# deploy from, so a promotion never rebuilds. See eng/scripts/release-package.mjs.
 #
 # `package` needs a version, because the package is named by one:
 #     make package RELEASE_VERSION=1.2.3
@@ -231,7 +231,7 @@ package: reports sbom ## Assemble the versioned, hash-verified release package i
 		exit 1; \
 	}
 	RELEASE_VERSION=$(RELEASE_VERSION) RELEASE_COMMIT=$(RELEASE_COMMIT) \
-		node scripts/release-package.mjs
+		node eng/scripts/release-package.mjs
 	cd release && sha256sum -c SHA256SUMS > /dev/null && echo "SHA256SUMS verified"
 
 clean: ## Remove dist/, caches, and test and release artifacts
@@ -315,7 +315,7 @@ tf-validate: check-tofu ## Download providers and validate every infra/ environm
 	done
 
 tf-bootstrap: ## Create the Blob Storage holding an environment's state (run once per environment)
-	INFRA_ENV=$(INFRA_ENV) ./scripts/tf-bootstrap.sh
+	INFRA_ENV=$(INFRA_ENV) ./eng/scripts/tf-bootstrap.sh
 
 tf-init: check-tofu ## Initialise the backend from infra/$(INFRA_ENV)/backend.config
 	@test -f $(INFRA_DIR)/backend.config || { \
@@ -344,7 +344,7 @@ tf-apply: tf-init ## Apply an environment (INFRA_ENV=test|prod)
 # TEST ENVIRONMENT LIFECYCLE
 # ---------------------------------------------------------------------------
 # Teardown and restore for the test environment, including the one DNS record.
-# See scripts/test-env.sh for why DNS is now automated — at record-set scope —
+# See eng/scripts/test-env.sh for why DNS is now automated — at record-set scope —
 # when every other record in that zone is still made by hand.
 #
 # These take NO INFRA_ENV, deliberately, and the script refuses to look at any
@@ -360,7 +360,7 @@ tf-apply: tf-init ## Apply an environment (INFRA_ENV=test|prod)
 # deploy to test — that is the mechanism by which a deployment puts
 # test.adrianpadilla.net back on the test environment.
 
-TEST_ENV := ./scripts/test-env.sh
+TEST_ENV := ./eng/scripts/test-env.sh
 
 test-env-status: check-tofu ## Report whether the test environment is up and where its DNS points
 	$(TEST_ENV) status
@@ -417,7 +417,7 @@ actions-lock-verify-local: check-gh-actions-lock ## Check lockfile coverage offl
 # GITHUB RULESETS (branch protection as code)
 # ---------------------------------------------------------------------------
 # Branch protection lives in .github/rulesets/*.json and is reconciled by name.
-# See scripts/github-rulesets.sh and .github/rulesets/README.md.
+# See eng/scripts/github-rulesets.sh and eng/docs/branch-policies.md.
 #
 # These targets are deliberately NOT dependencies of `ci`: rulesets are admin
 # API surface, and a workflow's default GITHUB_TOKEN cannot read them. Making

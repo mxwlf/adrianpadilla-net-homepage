@@ -92,7 +92,7 @@ jobs:
       # Known gaps are a `::notice::`, not a failure. A monitor that is red for
       # a reason nobody intends to fix this week teaches you to ignore it.
       #
-      # The checks themselves live in scripts/check-security-headers.sh, so the
+      # The checks themselves live in eng/scripts/check-security-headers.sh, so the
       # test deploy in release.yml runs the same ones and `make check-headers`
       # runs them from a laptop.
       - uses: actions/checkout@v7.0.1

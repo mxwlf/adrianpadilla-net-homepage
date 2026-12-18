@@ -3,7 +3,7 @@
 Every automated action in this repository, what triggers it, and which of those
 actions run more than once on the same content.
 
-[`deployment.md`](deployment.md) answers "how does a change reach production".
+[`deployment.md`](../../docs/deployment.md) answers "how does a change reach production".
 This file answers a narrower question that is easy to lose track of once there
 are a dozen workflow files: **what actually executes, and when.** It exists
 because the workflows are thin wrappers around `make`, so reading the YAML tells
@@ -113,7 +113,7 @@ cache `~/.cache/pre-commit` · `make restore` · `playwright install --with-deps
 | `lint`         | `prettier . --check` · `eslint .` · `stylelint src/assets/css/**/*.css`                                                                                                                                                                                                                    |
 | `tf-fmt-check` | `tofu fmt -recursive -check -diff infra`                                                                                                                                                                                                                                                   |
 | `sbom`         | `cyclonedx-npm` → `sbom/bom.cdx.json` (runs `npm ls --all` first, and fails on an invalid tree)                                                                                                                                                                                            |
-| `build`        | `rm -rf dist` · `eleventy` · `scripts/generate-sitemap.mjs`                                                                                                                                                                                                                                |
+| `build`        | `rm -rf dist` · `eleventy` · `eng/scripts/generate-sitemap.mjs`                                                                                                                                                                                                                            |
 | `lint-html`    | `html-validate dist/**/*.html`                                                                                                                                                                                                                                                             |
 | `test`         | `node --test` · `playwright test` (serves `dist` on :4173)                                                                                                                                                                                                                                 |
 | `a11y`         | `playwright test -c playwright.a11y.config.ts` — axe-core (serves `dist` on :4174)                                                                                                                                                                                                         |
@@ -177,7 +177,7 @@ still travel with the artifact; the verdict belongs to the pull request.
 
 checkout the tag · setup-opentofu · azure/login (test identity, OIDC) · write
 `infra/test/backend.config` and `terraform.tfvars` from repository variables ·
-**`make test-env-restore`** → `scripts/test-env.sh restore`:
+**`make test-env-restore`** → `eng/scripts/test-env.sh restore`:
 
 `tofu init` · read `default_host_name` from state and the binding's state from
 `az staticwebapp hostname show` · if the app is up, the CNAME matches and the
@@ -349,7 +349,7 @@ Found while tracing the above and deliberately left alone, each with the reason.
 - **The backend-config heredoc is duplicated** between `release.yml`'s
   `ensure-test` and `test-env.yml`: about thirty lines of identical shell in two
   workflow files, which is also the kind of logic the project constitution says
-  belongs in a script. Worth extracting to `scripts/`; it touches the deploy
+  belongs in a script. Worth extracting to `eng/scripts/`; it touches the deploy
   path, so it wants its own change.
 - **`ubuntu-latest` in five workflows** (security, secrets, lighthouse,
   linkcheck, monitor) against the pinned `ubuntu-24.04` everywhere else.

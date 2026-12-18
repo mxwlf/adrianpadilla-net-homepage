@@ -14,7 +14,7 @@
 # one, so the record moves on every teardown and every restore. Leaving it
 # aimed at a released Azure hostname is a dangling-CNAME subdomain takeover.
 #
-# It is still not managed here. scripts/test-env.sh writes it with `az`, using a
+# It is still not managed here. eng/scripts/test-env.sh writes it with `az`, using a
 # `DNS Zone Contributor` assignment scoped to the single record set
 # (.../dnsZones/adrianpadilla.net/CNAME/test) rather than to the zone. That
 # keeps the original objection satisfied -- the identity cannot read, change or
@@ -83,7 +83,7 @@ resource "azurerm_static_web_app" "test" {
 # resource group plus one DNS record set, and a subscription-scoped assignment
 # would be the first exception to that.
 #
-# scripts/test-env.sh now binds it with `az staticwebapp hostname set
+# eng/scripts/test-env.sh now binds it with `az staticwebapp hostname set
 # --no-wait`, which issues the same PUT and declines to poll, then waits on
 # `az staticwebapp hostname show` instead -- a GET on
 # .../resourceGroups/<rg>/providers/Microsoft.Web/staticSites/<app>, which is
@@ -103,5 +103,5 @@ resource "azurerm_static_web_app" "test" {
 # `cname-delegation` still requires the hostname to be a subdomain, and the
 # CNAME must already resolve to azurerm_static_web_app.test.default_host_name
 # before the binding can validate. That ordering now lives entirely in
-# scripts/test-env.sh, which is also why restore is a single `tofu apply` again
+# eng/scripts/test-env.sh, which is also why restore is a single `tofu apply` again
 # rather than the two targeted passes it used to need.

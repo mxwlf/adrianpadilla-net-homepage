@@ -12,12 +12,12 @@ output "resource_group_name" {
 }
 
 output "default_host_name" {
-  description = "Azure-assigned hostname, and the CNAME target for test.adrianpadilla.net. scripts/test-env.sh reads this to write that record: a rebuilt app is given a new hostname, so the value changes on every teardown and restore."
+  description = "Azure-assigned hostname, and the CNAME target for test.adrianpadilla.net. eng/scripts/test-env.sh reads this to write that record: a rebuilt app is given a new hostname, so the value changes on every teardown and restore."
   value       = azurerm_static_web_app.test.default_host_name
 }
 
 # No `custom_domain` output. It used to read the bound hostname off the
-# azurerm_static_web_app_custom_domain resource, and scripts/test-env.sh treated
+# azurerm_static_web_app_custom_domain resource, and eng/scripts/test-env.sh treated
 # a non-empty value as "the binding exists". Now that the binding is made with
 # `az` (see main.tf), the only honest answer to that question comes from Azure,
 # so the script asks `az staticwebapp hostname show` instead. An output echoing

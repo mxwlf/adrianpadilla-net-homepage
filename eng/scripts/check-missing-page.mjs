@@ -9,12 +9,12 @@ if (
   !Number.isFinite(waitSeconds) ||
   waitSeconds < 0
 ) {
-  console.error("usage: node scripts/check-missing-page.mjs SITE_URL test|prod");
+  console.error("usage: node eng/scripts/check-missing-page.mjs SITE_URL test|prod");
   process.exit(2);
 }
 
 const baseConfig = JSON.parse(
-  readFileSync(new URL("../staticwebapp.config.json", import.meta.url), "utf8")
+  readFileSync(new URL("../../staticwebapp.config.json", import.meta.url), "utf8")
 );
 const options = () => ({ redirect: "manual", signal: AbortSignal.timeout(10_000) });
 const missingUrl = new URL("/does-not-exist", siteUrl);

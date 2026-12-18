@@ -5,7 +5,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const SCRIPT = new URL("../../scripts/check-security-headers.sh", import.meta.url).pathname;
+const SCRIPT = new URL("../scripts/check-security-headers.sh", import.meta.url).pathname;
 
 // What production serves today, as `curl -I` prints it.
 const GOOD = [

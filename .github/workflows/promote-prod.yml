@@ -293,7 +293,7 @@ jobs:
       # This still needs the app listed in main-protection.json's bypass_actors
       # with bypass_mode "always". main accepts only reviewed pull requests, and
       # a ref update is not a pull request, so the pull_request rule blocks it
-      # however the commit was made. See .github/rulesets/README.md.
+      # however the commit was made. See eng/docs/branch-policies.md.
       #
       # Be precise about signatures, because the comment here was wrong the
       # moment the merge went away: there is no longer a GitHub-signed merge

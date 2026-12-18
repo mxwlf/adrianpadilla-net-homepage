@@ -18,7 +18,7 @@
 #
 # Usage:
 #   SUBSCRIPTION_ID=<guid> RESOURCE_GROUP=<name> [INFRA_ENV=test] \
-#     ./scripts/tf-bootstrap.sh
+#     ./eng/scripts/tf-bootstrap.sh
 #
 # Optional:
 #   INFRA_ENV         default test. Must name an existing infra/<env>/
@@ -46,7 +46,7 @@ die() {
 [[ -n "${SUBSCRIPTION_ID:-}" ]] || die 'SUBSCRIPTION_ID is required.'
 [[ -n "${RESOURCE_GROUP:-}" ]] || die 'RESOURCE_GROUP is required (must already exist).'
 
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 INFRA_DIR="${REPO_ROOT}/infra/${INFRA_ENV}"
 
 [[ -d "$INFRA_DIR" ]] ||

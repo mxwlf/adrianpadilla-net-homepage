@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------------------
 # Stores this repository's deployment environments as committed JSON in
 # .github/environments/, and rebuilds them on any repo with the GitHub CLI.
-# Same idea, and the same portability rules, as scripts/github-rulesets.sh.
+# Same idea, and the same portability rules, as eng/scripts/github-rulesets.sh.
 #
 #   apply   create/update the environments from .github/environments/
 #   diff    report drift between the committed files and the live environments

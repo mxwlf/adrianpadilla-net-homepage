@@ -28,7 +28,7 @@ PR ──▶ develop ──▶ release PR ──▶ merge ──▶ tag + GitHub
 
 This section covers the two workflows that deploy. For every workflow, every
 job, and what each one actually executes once the `make` targets are expanded,
-see [`pipeline-map.md`](pipeline-map.md).
+see [`pipeline-map.md`](../eng/docs/pipeline-map.md).
 
 The most important thing to know: **nothing you merge can reach production.**
 
@@ -60,7 +60,7 @@ container rebuilt the site server-side, and what shipped had never been through
 Both are protected. Human changes reach either one only through a merge-commit
 pull request. `develop` does not require signed commits, because
 release-please's automated commits are unsigned; `main` does. See
-[`.github/rulesets/README.md`](../.github/rulesets/README.md).
+[`eng/docs/branch-policies.md`](../eng/docs/branch-policies.md).
 
 **`main` has no commits of its own, and that is a property worth keeping.** It
 is a pointer at a commit that is already on `develop` — the one a release was
@@ -273,7 +273,7 @@ scope**, not zone scope:
 Have an `az` context in **your own** tenant before running this, not a work
 one. `az ad sp show` resolves against the _active_ tenant regardless of
 `--subscription`, so with the wrong one selected it reports that the app does
-not exist — the same trap `scripts/tf-bootstrap.sh` guards against.
+not exist — the same trap `eng/scripts/tf-bootstrap.sh` guards against.
 
 ```sh
 DNS_SUB=42cb3155-85e5-4646-8110-a3aa3d02460d   # the connectivity subscription
@@ -298,7 +298,7 @@ blast radius is the one record we already intended to change. The **production**
 identity is a different app registration and still holds no DNS permission of
 any kind.
 
-`scripts/test-env.sh` only ever calls `set-record`, never `delete`, so the record
+`eng/scripts/test-env.sh` only ever calls `set-record`, never `delete`, so the record
 set stays in existence through a teardown. It also refuses any record name that
 is not a single plain label — `@` and `*` are rejected before `az` is invoked.
 
@@ -473,7 +473,7 @@ any more either. That zone also serves the apex records for the live site plus
 `git`, `id`, `ntfy`, `codenomad`, `macwolf`, `ief-replay`, the DKIM selectors
 and a Tailscale challenge. Granting the deploy identity `DNS Zone Contributor`
 over the **zone** would let a bad plan delete all of it. It is granted over the
-single `CNAME/test` **record set** instead, and `scripts/test-env.sh` writes it
+single `CNAME/test` **record set** instead, and `eng/scripts/test-env.sh` writes it
 with `az` — see
 [Why DNS is automated now](#why-dns-is-automated-now-and-why-that-is-still-narrow).
 
@@ -764,7 +764,7 @@ gh variable set TEST_DNS_RECORD_NAME         --body 'test'
 gh variable set TEST_PARKED_CNAME            --body 'www.adrianpadilla.net'
 ```
 
-`scripts/test-env.sh` defaults every one of those except `DNS_SUBSCRIPTION_ID`
+`eng/scripts/test-env.sh` defaults every one of those except `DNS_SUBSCRIPTION_ID`
 to the value above, so a local `make test-env-status` needs only that one
 exported. They are repository variables anyway, so the workflows do not depend
 on the script's defaults staying correct.
@@ -785,7 +785,7 @@ make environments-show    # print the live configuration
 `production` carries a required reviewer; `test` deliberately carries none.
 Reviewers are committed as **logins** and resolved to numeric ids at apply time,
 because user ids are account-scoped — the same portability rule
-`scripts/github-rulesets.sh` documents.
+`eng/scripts/github-rulesets.sh` documents.
 
 `test` allows two refs: the `v*` tags `release.yml` deploys from, and the
 `develop` branch, because `test-env.yml` is dispatched manually and so runs on a

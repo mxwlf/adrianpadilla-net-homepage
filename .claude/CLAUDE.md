@@ -43,7 +43,7 @@
 ## Architecture
 
 - Eleventy builds from `src/` to `dist/`.
-- `scripts/generate-sitemap.mjs` writes `dist/sitemap.xml`.
+- `eng/scripts/generate-sitemap.mjs` writes `dist/sitemap.xml`.
 - `make ci` is the single gate; the workflows in `.github/workflows/` are thin
   wrappers around it. Change what CI does in the `Makefile`, `package.json` or
   `.pre-commit-config.yaml`, not in workflow YAML.
@@ -71,7 +71,7 @@
   binding at all. The provider polls a subscription-level operation status after
   creating one, and the test identity's `Contributor` stops at its resource
   group, so CI gets a 403 — while prod is only ever applied by a human with
-  broader rights. `scripts/test-env.sh` binds it with `az staticwebapp hostname
+  broader rights. `eng/scripts/test-env.sh` binds it with `az staticwebapp hostname
 set --no-wait` instead. Do not "restore the symmetry" by adding the resource
   back or by widening the identity to subscription scope. See @docs/deployment.md.
   Every `tf-*` target takes `INFRA_ENV`, defaulting to `test`:
@@ -90,7 +90,7 @@ set --no-wait` instead. Do not "restore the symmetry" by adding the resource
   gets a new `*.azurestaticapps.net` hostname, so that record cannot be static;
   leaving it on a released hostname would be a dangling-CNAME takeover. The test
   identity therefore holds `DNS Zone Contributor` scoped to the single
-  `CNAME/test` record set and nothing wider, and `scripts/test-env.sh` only ever
+  `CNAME/test` record set and nothing wider, and `eng/scripts/test-env.sh` only ever
   writes that record, never deletes it. The production identity still holds no
   DNS permission at all.
 - Parking is not redirecting. `test.adrianpadilla.net` resolves into production

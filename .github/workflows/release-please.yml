@@ -19,7 +19,7 @@
 # (octokit.git.createCommit, via code-suggester) rather than the GraphQL
 # createCommitOnBranch mutation that yields GitHub-signed commits. That is why
 # develop-protection omits `required_signatures` while main-protection keeps it.
-# See .github/rulesets/README.md.
+# See eng/docs/branch-policies.md.
 
 name: Release Please
 

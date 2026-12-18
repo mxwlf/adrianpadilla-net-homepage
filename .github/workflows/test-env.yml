@@ -7,7 +7,7 @@
 #
 # The resource group is never destroyed. infra/test/ reads it with a `data`
 # block, so it is not in the state file and `tofu destroy` cannot reach it —
-# and scripts/test-env.sh asserts that before destroying anything.
+# and eng/scripts/test-env.sh asserts that before destroying anything.
 #
 # DNS IS PART OF THIS, which is a change from how this repository used to work.
 # A torn-down Static Web App releases its *.azurestaticapps.net hostname, and a

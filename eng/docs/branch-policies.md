@@ -1,6 +1,6 @@
 # Branch protection as code
 
-The JSON files in this directory are this repository's GitHub **rulesets** —
+The JSON files in `.github/rulesets/` are this repository's GitHub **rulesets** —
 branch protection — stored as code. Manage them from the repository root:
 
 ```sh
@@ -9,7 +9,7 @@ make rulesets-diff      # fail if GitHub no longer matches these files
 make rulesets-export    # overwrite these files from GitHub (after a UI edit)
 ```
 
-All three run [`scripts/github-rulesets.sh`](../../scripts/github-rulesets.sh),
+All three run [`eng/scripts/github-rulesets.sh`](../../eng/scripts/github-rulesets.sh),
 which talks to `/repos/{owner}/{repo}/rulesets` via `gh api`. The `gh ruleset`
 command group is read-only (`check`, `list`, `view`), so it cannot do this.
 
@@ -27,16 +27,16 @@ else is a short-lived branch that exists only long enough to carry one pull
 request, and needs no rules of its own: it cannot reach either protected branch
 except through a reviewed, CI-gated pull request.
 
-| `main-protection`         |                                                                  |
-| ------------------------- | ---------------------------------------------------------------- |
-| Enforcement               | `active`                                                         |
-| Direct pushes             | blocked — pull request required, from any branch                 |
-| Required checks           | `ci`, `lighthouse`, `dependency-review`, `osv-scan`, `gitleaks`  |
-| Branch must be up to date | yes                                                              |
-| Approvals                 | 1, admins may bypass in a PR                                     |
-| Merge methods             | merge commits only (see below)                                   |
-| Signed commits            | required                                                         |
-| Force push / deletion     | blocked                                                          |
+| `main-protection`         |                                                                 |
+| ------------------------- | --------------------------------------------------------------- |
+| Enforcement               | `active`                                                        |
+| Direct pushes             | blocked — pull request required, from any branch                |
+| Required checks           | `ci`, `lighthouse`, `dependency-review`, `osv-scan`, `gitleaks` |
+| Branch must be up to date | yes                                                             |
+| Approvals                 | 1, admins may bypass in a PR                                    |
+| Merge methods             | merge commits only (see below)                                  |
+| Signed commits            | required                                                        |
+| Force push / deletion     | blocked                                                         |
 
 Three consequences worth knowing:
 
@@ -124,6 +124,7 @@ Two rules on `main` are deliberately absent from `develop`.
   `main` except through a reviewed pull request whose own commits are signed.**
   Dropping the `record` job restores the stronger property; see
   `docs/deployment.md`.
+
 - **`creation` is not on `develop`.** On `main` it is belt-and-braces alongside
   `deletion`. Repeating it here would buy nothing — `deletion` already blocks
   removing the branch — while adding a way to get locked out: the admin bypass is
@@ -131,7 +132,7 @@ Two rules on `main` are deliberately absent from `develop`.
   `develop` that somehow needed recreating could not be recreated without first
   editing the ruleset.
 
-**Apply order matters.** `develop` must exist *before* `make rulesets-apply`
+**Apply order matters.** `develop` must exist _before_ `make rulesets-apply`
 installs `develop-protection`, and the workflows must already report the five
 contexts on a `develop` pull request. A required context that is never reported
 leaves pull requests waiting on it forever.
@@ -159,7 +160,7 @@ for you, because it lives on the repository rather than in a ruleset.
 ## The other one: the SHA-pinning policy
 
 GitHub enforces action pinning rather than leaving it to review. The setting is
-an Actions policy, not a ruleset, so nothing in this directory describes it:
+an Actions policy, not a ruleset, so nothing in `.github/rulesets/` describes it:
 
 ```sh
 # Check it
@@ -205,11 +206,11 @@ A second Actions policy, independent of the first. It blocks runs of workflows
 that are not onboarded to `.github/workflows/actions.lock` — **including
 workflows with no `uses:` dependencies at all**. How the two interact:
 
-| Workflow | SHA pinning | Require lockfile |
-| --- | --- | --- |
-| In the lockfile | passes, no SHAs needed | passes |
-| Not in the lockfile, `uses:` pinned to SHAs | passes | **blocked** |
-| Not in the lockfile, `uses:` on tags or branches | **blocked** | **blocked** |
+| Workflow                                         | SHA pinning            | Require lockfile |
+| ------------------------------------------------ | ---------------------- | ---------------- |
+| In the lockfile                                  | passes, no SHAs needed | passes           |
+| Not in the lockfile, `uses:` pinned to SHAs      | passes                 | **blocked**      |
+| Not in the lockfile, `uses:` on tags or branches | **blocked**            | **blocked**      |
 
 **Not currently enabled, and it may not be available on this account.** The
 policy lives in workflow execution policies rather than in
@@ -284,7 +285,7 @@ want drift detection enforced.
 
 ## Editing
 
-JSON has no comments. `scripts/github-rulesets.sh` strips any key beginning with
+JSON has no comments. `eng/scripts/github-rulesets.sh` strips any key beginning with
 `_`, so a `"_comment"` key in these files is harmless — but `make rulesets-export`
 regenerates them verbatim from the API and will drop it. Durable explanation
 belongs in this file.
@@ -300,7 +301,7 @@ the change back into the repo; otherwise the next `make rulesets-apply` will
 silently revert it.
 
 **`apply` never deletes.** It creates and updates the rulesets named by the files
-here, and ignores anything else on the repo. Removing a file therefore leaves its
+in `.github/rulesets/`, and ignores anything else on the repo. Removing a file therefore leaves its
 ruleset live on GitHub — delete that one yourself:
 
 ```sh

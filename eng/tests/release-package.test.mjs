@@ -6,7 +6,7 @@ import {
   buildManifest,
   hostConfigVariants,
   renderSha256Sums,
-} from "../../scripts/release-package.mjs";
+} from "../scripts/release-package.mjs";
 
 // A trimmed stand-in for staticwebapp.config.json: enough shape to prove the
 // variants are derived from the real file rather than hand-maintained copies.

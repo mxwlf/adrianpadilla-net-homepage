@@ -51,9 +51,9 @@
 # docs/deployment.md.
 #
 # Usage:
-#   ./scripts/test-env.sh status
-#   ./scripts/test-env.sh teardown     # ASSUME_YES=1 to skip the prompt
-#   ./scripts/test-env.sh restore      # idempotent; safe on every release
+#   ./eng/scripts/test-env.sh status
+#   ./eng/scripts/test-env.sh teardown     # ASSUME_YES=1 to skip the prompt
+#   ./eng/scripts/test-env.sh restore      # idempotent; safe on every release
 #
 # Required:
 #   DNS_SUBSCRIPTION_ID   subscription holding the adrianpadilla.net zone
@@ -89,7 +89,7 @@ die() {
 
 say() { echo "==> $*"; }
 
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$REPO_ROOT"
 
 # Checked before the preconditions below, so that a typo or a bare invocation

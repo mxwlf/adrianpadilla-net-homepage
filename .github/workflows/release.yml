@@ -107,7 +107,7 @@ jobs:
   # one DNS read. When it is not, it rebuilds the Static Web App and repoints
   # the CNAME at the new *.azurestaticapps.net hostname Azure assigns it -- a
   # rebuilt app never gets its old hostname back, which is the whole reason that
-  # record is no longer hand-made. See scripts/test-env.sh.
+  # record is no longer hand-made. See eng/scripts/test-env.sh.
   #
   # Its own job rather than steps inside `deploy-test`, so that "the environment
   # exists" and "the release is on it" fail separately and can be re-run

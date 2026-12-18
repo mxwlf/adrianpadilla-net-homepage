@@ -5,7 +5,7 @@ paths:
 
 # Security rules
 
-- Response headers, including the Content Security Policy, live in the committed `staticwebapp.config.json`. That file is the single source both environments derive from at packaging time (`scripts/release-package.mjs`), so a header change cannot reach one environment and not the other. Default the CSP to `default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`. Do not add a per-environment override: the only sanctioned difference is `X-Robots-Tag: noindex, nofollow` on the test host.
+- Response headers, including the Content Security Policy, live in the committed `staticwebapp.config.json`. That file is the single source both environments derive from at packaging time (`eng/scripts/release-package.mjs`), so a header change cannot reach one environment and not the other. Default the CSP to `default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`. Do not add a per-environment override: the only sanctioned difference is `X-Robots-Tag: noindex, nofollow` on the test host.
 - No inline `<script>` or `<style>` tags; all JS and CSS must be in external files.
 - Security headers are required: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: same-origin`, `Permissions-Policy`.
   - **`Referrer-Policy: same-origin` is declared on purpose.** It sends the full URL on same-origin requests and nothing cross-origin, so it never sends more than `strict-origin-when-cross-origin`, which this rule used to ask for and which would also send the origin cross-origin. Nothing here needs a referrer: there are no third-party embeds, and GA4 sends the page URL and referrer as parameters, not through the `Referer` header. Do not tighten it to `no-referrer`: that blanks `document.referrer` on internal navigation, which loses GA's internal page referrers. It matches Azure's default, but is declared in `globalHeaders` so the policy lives in this repo instead of depending on the host.
@@ -86,4 +86,4 @@ paths:
   gh api repos/mxwlf/adrianpadilla-net-homepage/actions/permissions --jq .sha_pinning_required
   ```
 
-  See [`.github/rulesets/README.md`](../../.github/rulesets/README.md) for what each policy rejects and the surprises they cause.
+  See [`eng/docs/branch-policies.md`](../../eng/docs/branch-policies.md) for what each policy rejects and the surprises they cause.

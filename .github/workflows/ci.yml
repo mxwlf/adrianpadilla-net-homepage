@@ -32,7 +32,7 @@ on:
   # onto `develop` — and which is, by then, already live in production. A third
   # identical run could not change anything: the deploy has happened, nothing
   # gates on the result, and the tree is the same bytes. See
-  # docs/pipeline-map.md for the full count.
+  # eng/docs/pipeline-map.md for the full count.
   pull_request:
   push:
     branches: [develop]

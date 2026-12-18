@@ -24,7 +24,9 @@ src/
     ├── js/main.js           # Minimal JS placeholder
     └── vendor/              # Self-hosted third-party scripts (currently empty)
 
-scripts/                     # Sitemap, release packaging, ruleset/environment/state management
+eng/docs/                   # Pipeline, security and template guides
+eng/tests/                  # Tests for engineering scripts
+eng/scripts/                # Sitemap, release packaging, ruleset/environment/state management
 tests/
 ├── unit/                    # Node built-in test runner
 ├── e2e/                     # Playwright: navigation, no-JS fallback
@@ -91,16 +93,17 @@ check the homepage after an update.
 
 ## Documentation
 
-| Document                                                               | Covers                                                                                  |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| [`docs/getting-started.md`](docs/getting-started.md)                   | Building the site: templates, pages, assets, the local commands                         |
-| [`docs/deployment.md`](docs/deployment.md)                             | How a change reaches production — branches, releases, the approval gate, one-time setup |
-| [`docs/pipeline-map.md`](docs/pipeline-map.md)                         | Every automated action, what triggers it, and which checks run more than once           |
-| [`docs/hosting-setup.md`](docs/hosting-setup.md)                       | Response headers, and how the per-environment variants are built                        |
-| [`docs/hardening-github-actions.md`](docs/hardening-github-actions.md) | The Actions supply-chain work, and how to apply it to another repository                |
-| [`.github/rulesets/README.md`](.github/rulesets/README.md)             | Branch protection as code, and the protections that live on the repo instead            |
-| [`pending-inputs.md`](pending-inputs.md)                               | What is still genuinely open                                                            |
-| [`.claude/CLAUDE.md`](.claude/CLAUDE.md)                               | The project's non-negotiables and architecture rules                                    |
+| Document                                                                       | Covers                                                                                  |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| [Engineering operations](eng/README.md)                                        | Automation, tests and maintenance guides                                                |
+| [`docs/getting-started.md`](docs/getting-started.md)                           | Building the site: templates, pages, assets, the local commands                         |
+| [`docs/deployment.md`](docs/deployment.md)                                     | How a change reaches production — branches, releases, the approval gate, one-time setup |
+| [`eng/docs/pipeline-map.md`](eng/docs/pipeline-map.md)                         | Every automated action, what triggers it, and which checks run more than once           |
+| [`docs/hosting-setup.md`](docs/hosting-setup.md)                               | Response headers, and how the per-environment variants are built                        |
+| [`eng/docs/hardening-github-actions.md`](eng/docs/hardening-github-actions.md) | The Actions supply-chain work, and how to apply it to another repository                |
+| [`eng/docs/branch-policies.md`](eng/docs/branch-policies.md)                   | Branch protection as code, and the protections that live on the repo instead            |
+| [`pending-inputs.md`](pending-inputs.md)                                       | What is still genuinely open                                                            |
+| [`.claude/CLAUDE.md`](.claude/CLAUDE.md)                                       | The project's non-negotiables and architecture rules                                    |
 
 ## Commands
 
@@ -154,7 +157,7 @@ absent.
 ## Commit hygiene
 
 Two toolchains meet in this repo. **Node** (`package.json`) builds, lints and
-tests the site. **Python** (`requirements-dev.txt`) provides nothing but a pinned
+tests the site. **Python** (`eng/requirements-dev.txt`) provides nothing but a pinned
 [`pre-commit`](https://pre-commit.com), which runs the git hooks. Neither is
 installed globally: `npm ci` manages `node_modules/`, and `make setup` creates a
 repo-local `.venv/`.
@@ -204,7 +207,7 @@ Edit `src/_data/site.json` to set your site's URL, title, description, and autho
 
 Response headers — CSP, HSTS, `Permissions-Policy` — live in one committed file,
 `staticwebapp.config.json`. It is **not** copied into the build output.
-`scripts/release-package.mjs` reads it at packaging time and writes one variant
+`eng/scripts/release-package.mjs` reads it at packaging time and writes one variant
 per environment into the release package, and the deploy points Azure's
 `config_file_location` at the matching directory.
 
@@ -241,7 +244,7 @@ required check that does not run on every pull request would block every other
 one forever. ⁴ `actions-lock` deliberately carries no `paths:` filter, so unlike
 `infra` it _can_ be required — it just has not been added to
 `main-protection.json` yet. All of these are explained in
-[`.github/rulesets/README.md`](.github/rulesets/README.md).
+[`eng/docs/branch-policies.md`](eng/docs/branch-policies.md).
 
 `ci.yml` is a **thin wrapper**: it checks out the code, installs Node and
 Python, and runs `make ci`. All the check logic lives in the `Makefile`,
@@ -270,7 +273,7 @@ else, `gh` is **not** installed by `make setup`, and these targets are
 deliberately **not** part of `make ci` — a workflow's default `GITHUB_TOKEN`
 cannot read rulesets, so wiring them into CI would fail for reasons unrelated to
 the code under test. See
-[`.github/rulesets/README.md`](.github/rulesets/README.md) for what the rules
+[`eng/docs/branch-policies.md`](eng/docs/branch-policies.md) for what the rules
 enforce and why each required check was chosen.
 
 ### The workflow these rules require
@@ -299,7 +302,7 @@ just long enough to carry one pull request, and is deleted after it merges.
 `develop` does not require signed commits, because release-please's automated
 commits are unsigned; `main` does. That asymmetry, and why `develop` also omits
 the `creation` rule, are explained in
-[`.github/rulesets/README.md`](.github/rulesets/README.md).
+[`eng/docs/branch-policies.md`](eng/docs/branch-policies.md).
 
 What this buys, and what it does not: the rules keep a red build from reaching
 `main` by accident. They are not a hard stop, because a repository admin can
@@ -337,7 +340,7 @@ All packages are `devDependencies` — there are no npm packages shipped to the 
 | `prettier`             | Code formatting          |
 | `stylelint`            | CSS linting              |
 
-The one non-Node dependency is [`pre-commit`](requirements-dev.txt), pinned and
+The one non-Node dependency is [`pre-commit`](eng/requirements-dev.txt), pinned and
 installed into `.venv/` by `make setup`. It never reaches the browser either —
 it only runs the git hooks.
 

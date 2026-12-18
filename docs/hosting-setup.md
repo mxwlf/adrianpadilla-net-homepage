@@ -17,7 +17,7 @@ One file: **`staticwebapp.config.json`**, committed at the repository root. It
 holds the `routes` cache rules and the `globalHeaders` block — Content Security
 Policy, `Strict-Transport-Security`, `Permissions-Policy`.
 
-It is **not** copied into the build output. `scripts/release-package.mjs` reads
+It is **not** copied into the build output. `eng/scripts/release-package.mjs` reads
 it at packaging time and writes two variants into the release package:
 
 ```
@@ -99,7 +99,7 @@ One gap remains, narrower than it looked:
   services that share it, not only `www.` and `test.`. Browsers keep enforcing
   the lifetime they last saw even if the header is lowered, so confirm every
   subdomain serves valid HTTPS before the next step.
-  `scripts/check-security-headers.sh` fails if `max-age` drops below
+  `eng/scripts/check-security-headers.sh` fails if `max-age` drops below
   `HSTS_FLOOR`; move the floor with the header.
 
 `Referrer-Policy: same-origin` used to be a second gap, because the rule asked

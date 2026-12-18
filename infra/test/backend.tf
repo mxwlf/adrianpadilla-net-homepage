@@ -4,7 +4,7 @@
 # blob endpoint with the caller's own Entra identity — your `az login` locally,
 # the workload identity federation token in CI — so there is no storage key to
 # store, rotate or leak. The identity needs `Storage Blob Data Contributor` on
-# the container, which `scripts/tf-bootstrap.sh` grants.
+# the container, which `eng/scripts/tf-bootstrap.sh` grants.
 #
 # The values below are deliberately absent: a backend block cannot interpolate
 # variables, and the storage account name is environment-specific. They are

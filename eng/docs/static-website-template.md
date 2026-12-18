@@ -41,7 +41,7 @@ flowchart TB
   R[repo root]
   R --> GH[.github/workflows]
   R --> SRC[src/]
-  R --> SCRIPTS[scripts/]
+  R --> SCRIPTS[eng/scripts/]
   R --> DOCS[docs/]
   R --> CLAUDE[.claude/]
   R --> DIST[dist/ (generated)]
@@ -139,7 +139,7 @@ Sitemap: {{ site.url }}/sitemap.xml
 
 Google documents building and submitting sitemaps and supports sitemap formats defined by the sitemap protocol. citeturn16search4turn16search0
 
-#### `scripts/generate-sitemap.mjs`
+#### `eng/scripts/generate-sitemap.mjs`
 
 A minimal sitemap generator aligned to the sitemap protocol:
 
@@ -258,7 +258,7 @@ clean: ## Remove generated output
 build: ## Build the site and sitemap
 	rm -rf dist
 	npm run build
-	node scripts/generate-sitemap.mjs
+	node eng/scripts/generate-sitemap.mjs
 
 rebuild: ## Clean, then build
 	$(MAKE) clean
@@ -766,7 +766,7 @@ Example `./.claude/CLAUDE.md`:
 ## Architecture
 
 - Eleventy builds from `src/` to `dist/`.
-- `scripts/generate-sitemap.mjs` writes `dist/sitemap.xml`.
+- `eng/scripts/generate-sitemap.mjs` writes `dist/sitemap.xml`.
 
 ## References
 

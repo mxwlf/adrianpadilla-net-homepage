@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { brotliCompressSync, constants } from "node:zlib";
 
-const runtime = new URL("../terminal-runtime/", import.meta.url);
+const runtime = new URL("../../terminal-runtime/", import.meta.url);
 const archive = new URL("adrianpadilla-net-distro-web.tar.gz", runtime);
 
 export function configureTerminal(eleventyConfig) {

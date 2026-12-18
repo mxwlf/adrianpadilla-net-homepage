@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 
-import { terminalText, writeTerminalContent } from "../../scripts/terminal-content.mjs";
+import { terminalText, writeTerminalContent } from "../../eng/scripts/terminal-content.mjs";
 
 test("terminal text decodes the public page and preserves paragraph breaks", () => {
   const html =

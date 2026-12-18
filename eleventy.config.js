@@ -4,8 +4,8 @@ import path from "node:path";
 
 import CleanCSS from "clean-css";
 
-import { writeTerminalContent } from "./scripts/terminal-content.mjs";
-import { configureTerminal } from "./scripts/terminal-assets.mjs";
+import { writeTerminalContent } from "./eng/scripts/terminal-content.mjs";
+import { configureTerminal } from "./eng/scripts/terminal-assets.mjs";
 
 const ASSET_SRC_DIR = "src/assets";
 const OUTPUT_DIR = "dist";
@@ -164,7 +164,7 @@ export default function (eleventyConfig) {
   // Oryx rebuild, and SWA reads its config from the root of output_location.
   // Deployment now uploads a prebuilt package and selects the host config with
   // the action's `config_file_location` input, so the config lives outside
-  // site/ and each environment gets its own — see scripts/release-package.mjs.
+  // site/ and each environment gets its own — see eng/scripts/release-package.mjs.
   // Copying it here would put production's headers inside the content digest
   // that is supposed to be identical in every environment.
 
