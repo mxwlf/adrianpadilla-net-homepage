@@ -23,7 +23,7 @@
     "sbom": "cyclonedx-npm --output-format JSON --output-file sbom/bom.cdx.json"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy": "^3.2.0",
     "@axe-core/playwright": "^4.14.1",
     "@azure/static-web-apps-cli": "2.1.0",
     "@cyclonedx/cyclonedx-npm": "7.0.1",
