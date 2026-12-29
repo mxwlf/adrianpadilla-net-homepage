@@ -29,17 +29,17 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
     '.github/workflows/promote-prod.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/create-github-app-token@v3.4.0'
+        - 'actions/create-github-app-token@v3.5.0'
         - 'actions/setup-node@v7.2.0'
-        - 'azure/login@v3.1.0'
+        - 'azure/login@v3.1.1'
     '.github/workflows/release-please.yml':
-        - 'actions/create-github-app-token@v3.4.0'
-        - 'googleapis/release-please-action@v5.0.1'
+        - 'actions/create-github-app-token@v3.5.0'
+        - 'googleapis/release-please-action@v5.0.4'
     '.github/workflows/release.yml':
         - 'actions/attest-build-provenance@v4.2.2'
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
-        - 'azure/login@v3.1.0'
+        - 'azure/login@v3.1.1'
         - 'opentofu/setup-opentofu@v2.0.2'
     '.github/workflows/secrets.yml':
         - 'actions/checkout@v7.0.1'
@@ -47,11 +47,11 @@ workflows:
     '.github/workflows/security.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/dependency-review-action@v5.0.1'
-        - 'github/codeql-action@v4.39.5'
-        - 'google/osv-scanner-action@v2.7.1'
+        - 'github/codeql-action@v4.39.7'
+        - 'google/osv-scanner-action@v2.8.1'
     '.github/workflows/test-env.yml':
         - 'actions/checkout@v7.0.1'
-        - 'azure/login@v3.1.0'
+        - 'azure/login@v3.1.1'
         - 'opentofu/setup-opentofu@v2.0.2'
 dependencies:
     'actions/attest-build-provenance@v4.2.2':
@@ -76,9 +76,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/create-github-app-token@v3.4.0':
-        ref: 'v3.4.0'
-        commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
+    'actions/create-github-app-token@v3.5.0':
+        ref: 'v3.5.0'
+        commit: 'sha1-acaece7d8da19e4b5d04e168913c70a76932682e'
         owner_id: 44036562
         repo_id: 642580244
     'actions/dependency-review-action@v5.0.1':
@@ -101,14 +101,14 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'azure/login@v3.1.0':
-        ref: 'v3.1.0'
-        commit: 'sha1-a641126d1b8aa4d1fa005f4f92df94a3a4c4c906'
+    'azure/login@v3.1.1':
+        ref: 'v3.1.1'
+        commit: 'sha1-dd104cccd42cbd608de2c6d3d0c5822097a29b4e'
         owner_id: 6844498
         repo_id: 210798615
-    'github/codeql-action@v4.39.5':
-        ref: 'v4.39.5'
-        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
+    'github/codeql-action@v4.39.7':
+        ref: 'v4.39.7'
+        commit: 'sha1-536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
         owner_id: 9919
         repo_id: 259445878
     'gitleaks/gitleaks-action@v3.0.0':
@@ -116,14 +116,14 @@ dependencies:
         commit: 'sha1-e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e'
         owner_id: 90395851
         repo_id: 242854909
-    'google/osv-scanner-action@v2.7.1':
-        ref: 'v2.7.1'
-        commit: 'sha1-32d3cd482bdadfb38b186c0ad1b031902d55d932'
+    'google/osv-scanner-action@v2.8.1':
+        ref: 'v2.8.1'
+        commit: 'sha1-b063649de1d90608953d3544d68935524358a428'
         owner_id: 1342004
         repo_id: 736073144
-    'googleapis/release-please-action@v5.0.1':
-        ref: 'v5.0.1'
-        commit: 'sha1-21a2b05a5faf3c5fea4996318c611f7d506ce848'
+    'googleapis/release-please-action@v5.0.4':
+        ref: 'v5.0.4'
+        commit: 'sha1-27f1e904f8f8f51ba798e71484ab92895a74d0dc'
         owner_id: 16785467
         repo_id: 262236530
     'lycheeverse/lychee-action@v2.9.0':

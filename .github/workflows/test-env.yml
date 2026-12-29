@@ -88,7 +88,7 @@ jobs:
           # breaks `tofu output -raw` being read by the script.
           tofu_wrapper: false
 
-      - uses: azure/login@v3.1.0
+      - uses: azure/login@v3.1.1
         with:
           client-id: ${{ vars.TEST_AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
