@@ -128,7 +128,7 @@ jobs:
           echo "promoting ${VERSION}, site digest ${digest}"
           cat manifest.json >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: azure/login@v3.1.0
+      - uses: azure/login@v3.1.1
         with:
           client-id: ${{ vars.PROD_AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
@@ -265,7 +265,7 @@ jobs:
     steps:
       - name: Mint a short-lived app token
         id: app-token
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         with:
           app-id: ${{ vars.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
